@@ -1,4 +1,4 @@
-name: Pruebas del prototipo
+name: Pruebas
 on: [push, pull_request]
 permissions:
   contents: read

@@ -160,5 +160,21 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(r["status"],"complete")
         self.assertEqual(len(r["file"]["sha256"]),64)
 
+    def test_html_fragment_with_html_extension_is_not_a_mismatch(self):
+        # Hallazgo de la evaluación con archivos reales: plantillas y fragmentos HTML sin <html>.
+        fragment = b'<!--{"Title": "Especificacion"}-->\n<h2 id="a">Introduccion</h2>\n<p>Texto del documento.</p>\n'
+        r = analyze(fragment, "especificacion.html")
+        self.assertEqual(r["file"]["type"], "html")
+        self.assertNotIn("file.extension_mismatch", [s["id"] for s in r["signals"]])
+
+    def test_plain_text_named_html_is_still_text_without_tags(self):
+        r = analyze(b"Solo texto, sin etiquetas.", "nota.html")
+        self.assertEqual(r["file"]["type"], "text")
+        self.assertNotIn("file.extension_mismatch", [s["id"] for s in r["signals"]])
+
+    def test_html_content_named_pdf_is_still_a_mismatch(self):
+        r = analyze(b"<html><body><form><input type='password'></form></body></html>", "factura.pdf")
+        self.assertIn("file.extension_mismatch", [s["id"] for s in r["signals"]])
+
 if __name__=="__main__":
     unittest.main()
