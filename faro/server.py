@@ -40,7 +40,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, {"ok": True, "version": "1.1.0", "mode": "local", "max_bytes": MAX_BYTES,
                                     "pdf_parser_available": importlib.util.find_spec("pypdf") is not None})
         assets = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
-                  "/styles.css": ("styles.css", "text/css; charset=utf-8"), "/icon.svg": ("icon.svg", "image/svg+xml")}
+                  "/styles.css": ("styles.css", "text/css; charset=utf-8"), "/icon.svg": ("icon.svg", "image/svg+xml"),
+                  "/fonts/inter-latin.woff2": ("fonts/inter-latin.woff2", "font/woff2")}
         if path in assets:
             name, mime = assets[path]
             return self.reply(200, (ROOT / name).read_bytes(), mime)

@@ -1,6 +1,10 @@
 @font-face {
-  font-family:FaroSystem;
-  src:local("Inter"),local("Aptos"),local("Arial");
+  font-family:"Inter Faro";
+  src:url("fonts/inter-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 * {
@@ -23,7 +27,7 @@ body {
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:FaroSystem,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:"Inter Faro",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:14px;
   line-height:1.55;
 }
@@ -2108,6 +2112,7 @@ td:first-child {
   display:grid;
   place-items:center;
   min-height:410px;
+  padding:40px 32px;
   overflow:hidden;
   border-radius:20px;
   background:
@@ -2117,113 +2122,208 @@ td:first-child {
   box-shadow:inset 0 0 0 1px #ffffff14,0 24px 40px -24px #052b28cc;
 }
 
-.radar {
+/* Vista del producto en la portada: un reporte real de Faro */
+.app-frame {
   position:relative;
-  width:min(300px,72%);
-  aspect-ratio:1;
+  width:min(420px,100%);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 0 0 1px #ffffff1f,0 30px 60px -20px #021c1acc;
+  overflow:hidden;
+  text-align:left;
 }
 
-.radar:before,.radar:after {
-  content:"";
-  position:absolute;
-  background:#a0f0e42e;
+.app-bar {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+  background:#f6f8fa;
 }
 
-.radar:before { left:50%; top:0; width:1px; height:100%; }
-.radar:after { top:50%; left:0; height:1px; width:100%; }
-
-.ring {
-  position:absolute;
-  border-radius:50%;
-  border:1px solid #a0f0e438;
-}
-
-.ring.r1 { inset:0; }
-.ring.r2 { inset:17%; }
-.ring.r3 { inset:34%; }
-
-.sweep {
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  background:conic-gradient(from 0deg,#5eead400 0deg,#5eead400 285deg,#5eead473 360deg);
-  animation:sweep 4.5s linear infinite;
-}
-
-@keyframes sweep {
-  to { transform:rotate(360deg); }
-}
-
-.blip {
-  position:absolute;
+.app-bar span {
   width:9px;
   height:9px;
   border-radius:50%;
-  background:#fca5a5;
-  box-shadow:0 0 12px 3px #f8717199;
-  animation:blip 4.5s ease-in-out infinite;
+  background:#d5dde2;
 }
 
-.blip.b1 { top:20%; left:68%; }
-.blip.b2 { top:70%; left:26%; animation-delay:1.5s; }
-.blip.b3 { top:58%; left:82%; animation-delay:3s; }
-
-@keyframes blip {
-  0%,100% { opacity:.25; transform:scale(.7); }
-  12% { opacity:1; transform:scale(1.25); }
-  45% { opacity:.4; transform:scale(.9); }
+.app-bar em {
+  margin-left:8px;
+  font-style:normal;
+  font:500 11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#4f616d;
 }
 
-.core {
+.app-body {
+  position:relative;
+  padding:18px 18px 16px;
+}
+
+.app-body:after {
+  content:"";
   position:absolute;
-  inset:35%;
-  display:grid;
-  place-items:center;
-  border-radius:24px;
-  background:#fff;
-  box-shadow:0 0 0 6px #ffffff1f,0 0 46px 10px #2dd4bf66;
+  left:0;
+  right:0;
+  top:0;
+  height:42px;
+  background:linear-gradient(#5eead400,#5eead41f 70%,#14b8a659);
+  border-bottom:2px solid #14b8a6;
+  opacity:0;
+  pointer-events:none;
+  animation:pv-scan 3.6s var(--ease-out) infinite;
 }
 
-.core img {
-  width:100%;
-  height:100%;
-  border-radius:20px;
+@keyframes pv-scan {
+  0% { transform:translateY(-42px); opacity:0; }
+  10% { opacity:1; }
+  70% { opacity:1; }
+  85%,100% { transform:translateY(300px); opacity:0; }
 }
 
-.chip {
-  position:absolute;
-  display:inline-flex;
+.pv-head {
+  display:flex;
   align-items:center;
-  gap:8px;
-  padding:8px 12px;
-  border-radius:10px;
-  background:#fffffff2;
-  color:#173040;
-  font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  box-shadow:0 12px 24px -10px #00000080;
-  animation:floaty 6s ease-in-out infinite;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
 }
 
-.chip b {
-  color:#b4412f;
-  font-weight:700;
-}
-
-.chip .dot {
-  width:7px;
-  height:7px;
+.pv-ring {
+  display:grid;
+  place-content:center;
+  text-align:center;
+  width:78px;
+  height:78px;
+  flex-shrink:0;
+  border:6px solid #f5d5ce;
   border-radius:50%;
-  background:#ef6a5a;
+  color:#b75747;
 }
 
-.chip.c1 { top:9%; left:5%; }
-.chip.c2 { top:31%; right:3%; animation-delay:-2s; }
-.chip.c3 { bottom:26%; left:3%; animation-delay:-4s; }
-.chip.c4 { bottom:8%; right:8%; animation-delay:-1s; }
+.pv-ring strong {
+  font-size:24px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
 
-@keyframes floaty {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-7px); }
+.pv-ring small {
+  font-size:9.5px;
+}
+
+.pv-badge {
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:6px;
+  background:#fbefed;
+  color:#b64845;
+  font-size:11px;
+  font-weight:600;
+}
+
+.pv-title {
+  margin:6px 0 2px;
+  font-size:15.5px;
+  font-weight:650;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+
+.pv-meta {
+  font-size:11.5px;
+  color:var(--muted);
+}
+
+.pv-signals {
+  list-style:none;
+  margin:10px 0 0;
+  padding:0;
+}
+
+.pv-signals li {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 8px;
+  margin:0 -8px;
+  border-radius:8px;
+  font-size:12.5px;
+  color:#2b3e4b;
+  animation:pv-row 3.6s var(--ease-out) infinite;
+}
+
+.pv-signals li:nth-child(2) { animation-delay:.3s; }
+.pv-signals li:nth-child(3) { animation-delay:.6s; }
+.pv-signals li:nth-child(4) { animation-delay:.9s; }
+.pv-signals li:nth-child(5) { animation-delay:1.2s; }
+
+@keyframes pv-row {
+  0%,6% { background:#fff0; }
+  14% { background:#f1f8f6; }
+  40%,100% { background:#fff0; }
+}
+
+.pv-name {
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.pv-signals b {
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  color:#b64845;
+}
+
+.pv-signals .sev-medium b { color:#8e6821; }
+.pv-signals .sev-low b { color:#227969; }
+
+.pv-dot {
+  width:8px;
+  height:8px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#e2675a;
+}
+
+.sev-medium .pv-dot { background:#d9a13a; }
+.sev-low .pv-dot { background:#2f9c86; }
+
+.pv-attach {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:12px;
+  color:#2b3e4b;
+}
+
+.pv-file {
+  padding:3px 6px;
+  border-radius:5px;
+  background:#c83c33;
+  color:#fff;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+
+.pv-ok {
+  padding:2px 8px;
+  border-radius:6px;
+  background:#eaf6f0;
+  color:#227969;
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
 }
 
 .stats-band {
@@ -2337,7 +2437,6 @@ td:first-child {
 
 @media(max-width:1150px) {
   .hero { padding:34px; gap:26px; }
-  .chip.c2 { right:1%; }
 }
 
 @media(max-width:940px) {
@@ -2354,18 +2453,14 @@ td:first-child {
   .hero-lead { font-size:15px; }
   .hero-actions .button { flex:1 1 100%; }
   .hero-visual { min-height:320px; }
-  .chip { font-size:9.5px; padding:7px 10px; }
-  .chip.c1 { top:6%; left:4%; }
-  .chip.c2 { top:20%; right:3%; }
-  .chip.c3 { display:none; }
-  .chip.c4 { bottom:6%; right:5%; }
   .stats-band>div { padding:18px; }
   .stats-band strong { font-size:28px; }
   .section-head h2 { font-size:22px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .sweep,.chip,.blip { animation:none; }
+  .pv-signals li { animation:none; }
+  .app-body:after { display:none; }
   .pulse-dot:after { display:none; }
 }
 
@@ -2402,9 +2497,8 @@ p,.hero-lead { text-wrap:pretty; }
   font-size:12px;
   text-align:left;
 }
-.hero.motion-paused .sweep,
-.hero.motion-paused .blip,
-.hero.motion-paused .chip,
+.hero.motion-paused .pv-signals li,
+.hero.motion-paused .app-body:after,
 .hero.motion-paused .pulse-dot:after {
   animation-play-state:paused;
 }
@@ -2571,4 +2665,45 @@ footer a[href="#privacidad"] {
   #batch {
     display:none!important;
   }
+}
+
+/* Marca en la barra superior cuando la barra lateral no muestra el nombre */
+.topbar-brand {
+  display:none;
+  align-items:center;
+  gap:8px;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+
+.topbar-brand img {
+  border-radius:8px;
+}
+
+@media(max-width:700px) {
+  .topbar-brand { display:inline-flex; }
+  .breadcrumbs { display:none; }
+  .hero-visual { min-height:0; padding:22px 14px; }
+  .app-frame { width:100%; }
+  .pv-ring { width:66px; height:66px; border-width:5px; }
+  .pv-ring strong { font-size:20px; }
+  .pv-title { font-size:14px; }
+  .pv-signals li { font-size:12px; padding:7px 8px; }
+
+  /* Reporte: anillo y etiquetas en una fila, el texto debajo a todo lo ancho */
+  .result-summary {
+    display:grid;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+    column-gap:16px;
+    row-gap:10px;
+  }
+  .summary-text { display:contents; }
+  .summary-badges { grid-column:2; flex-direction:column; align-items:flex-start; }
+  .summary-text h2,.summary-text p,.summary-text small,.summary-stats { grid-column:1 / -1; }
+  .summary-text h2 { margin:4px 0 0; font-size:18px; }
+  .summary-text p { font-size:13px; line-height:1.6; }
+  .summary-text small { font-size:11px; }
 }

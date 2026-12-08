@@ -53,6 +53,9 @@ def build(output: Path, runtime: Path) -> None:
         copy2(runtime / name, output / 'runtime' / name)
     for name in ('app.js', 'icon.svg', 'styles.css'):
         copy2(ROOT / 'faro' / 'web' / name, output / name)
+    (output / 'fonts').mkdir(exist_ok=True)
+    for font in ('inter-latin.woff2', 'OFL.txt'):
+        copy2(ROOT / 'faro' / 'web' / 'fonts' / font, output / 'fonts' / font)
     for name in ('transport.js', 'worker.mjs', 'manifest.webmanifest'):
         copy2(ROOT / 'browser' / name, output / name)
     (output / 'icons').mkdir(exist_ok=True)
@@ -72,7 +75,7 @@ def build(output: Path, runtime: Path) -> None:
 
     html = (ROOT / 'faro' / 'web' / 'index.html').read_text(encoding='utf-8')
     html = html.replace('href="/icon.svg"', 'href="./icon.svg"').replace('src="/icon.svg"', 'src="./icon.svg"')
-    html = html.replace('href="/styles.css"', 'href="./styles.css"')
+    html = html.replace('href="/styles.css"', 'href="./styles.css"').replace('href="/fonts/', 'href="./fonts/')
     html = html.replace('<script src="/app.js" defer></script>', '<script src="./transport.js" defer></script><script src="./app.js" defer></script>')
     html = html.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'wasm-unsafe-eval\'; worker-src \'self\'; connect-src \'self\'; style-src \'self\'; img-src \'self\' data:; object-src \'none\'; base-uri \'none\'; form-action \'none\'; frame-src \'none\'">')
     html = html.replace('<link rel="stylesheet" href="./styles.css">', '<link rel="stylesheet" href="./styles.css">' + HEAD_TAGS)
@@ -87,7 +90,8 @@ def build(output: Path, runtime: Path) -> None:
     (output / 'AVISOS.txt').write_text(
         'Faro: licencia MIT, código fuente https://github.com/Abrahamx87/Faro\n'
         'Pyodide 0.27.7: MPL-2.0, código fuente https://github.com/pyodide/pyodide/tree/0.27.7\n'
-        'pypdf 6.10.0: BSD-3-Clause, licencia incluida en faro-engine.zip.\n', encoding='utf-8')
+        'pypdf 6.10.0: BSD-3-Clause, licencia incluida en faro-engine.zip.\n'
+        'Inter 4 (tipografía): SIL Open Font License 1.1, texto en fonts/OFL.txt.\n', encoding='utf-8')
     if HEAD_TAGS not in html:
         raise SystemExit('No se insertaron las etiquetas del encabezado.')
     write_service_worker(output)
