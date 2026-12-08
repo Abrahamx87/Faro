@@ -38,10 +38,10 @@ Flujo de un análisis: la interfaz envía los bytes (API local o Web Worker) →
 1. **Privacidad.** No enviar archivos a servicios externos, no visitar enlaces extraídos, no guardar el contenido de entrada, no registrar contenido en logs. El historial del navegador es opcional y solo guarda resúmenes.
 2. **`engine.py` es autocontenido.** Solo biblioteca estándar y `pypdf` (importado de forma perezosa). Sin imports de otros módulos de `faro`, sin `subprocess`, `resource` ni acceso a disco: la edición web lo empaqueta como `faro_engine.py` dentro de Pyodide.
 3. **Una sola fuente de reglas.** Las reglas y pesos viven solo en `engine.py`; la web y la documentación las reflejan y una prueba las mantiene sincronizadas.
-4. **CSP estricta.** Sin atributos `style=`, sin scripts en línea, sin CDN, fuentes ni recursos remotos. Todo estilo va en `styles.css`. La edición web añade solo `wasm-unsafe-eval`.
+4. **CSP estricta.** Sin atributos `style=`, sin scripts en línea, sin CDN, fuentes ni recursos remotos. Todo estilo va en `styles.css`. La edición web añade solo `wasm-unsafe-eval`. El service worker (`browser/sw.js`) solo guarda archivos publicados del mismo origen; nunca debe guardar ni interceptar archivos del usuario.
 5. **Honestidad del resultado.** Un análisis incompleto se marca como parcial o no compatible; nunca presentes un puntaje bajo como garantía. Si no se pudo revisar algo, muestra el límite (`warn()`).
 6. **Ejemplos inofensivos** con destinos `.invalid`. No subas malware, archivos privados, correos reales ni credenciales.
-7. **Interfaz y explicaciones en español**, accesibles y con teclado. Respeta `prefers-reduced-motion`.
+7. **Interfaz y explicaciones en español**, accesibles y con teclado. Respeta `prefers-reduced-motion`. Mantén contraste WCAG 2.1 AA (texto ≥ 4.5:1) y un solo `h1` visible por vista; compruébalo con axe-core.
 8. **`pypdf` fijado en 6.10.0** (`requirements.txt`, `pyproject.toml`, comprobación en `build_web.py`). Otra versión pasa las pruebas, pero la compilación web falla a propósito.
 
 ## 4. Si cambias X, toca también Y
@@ -55,6 +55,7 @@ Flujo de un análisis: la interfaz envía los bytes (API local o Web Worker) →
 | El contrato del reporte | `ARCHITECTURE.md`, `renderReport()` en `app.js`, `docs/reporte-ejemplo.json` y `schema_version` |
 | Una muestra de demostración | `faro/samples/`, `allowed` en `server.py`, `SAMPLES` en `build_web.py`, `demos` en `transport.js`, los botones `data-demo` y las pruebas |
 | Dependencias o versión de `pypdf` | `requirements.txt`, `pyproject.toml`, `build_web.py` (comprobación y `AVISOS.txt`) y los workflows |
+| Archivos publicados en `dist/` (nuevos íconos, muestras, etc.) | Nada a mano: `build_web.py` genera `sw.js` con la lista completa y una versión según el contenido. `tests/test_build_web.py` lo comprueba |
 | Archivos de `faro/**`, `browser/**`, `scripts/build_web.py`, `requirements.txt` o `package*.json` | Se redespliega Pages al fusionar. Un cambio solo de `docs/` o `tests/` no lo hace |
 
 ## 5. Flujo de trabajo (cómo continuar sin romper nada)

@@ -32,7 +32,9 @@ Para desarrollar esa edición, instala las dependencias Python de `requirements.
 - Reporte imprimible mediante el diálogo del navegador: **Imprimir / PDF → Guardar como PDF**.
 - Historial opcional de resúmenes, guardado exclusivamente en el navegador.
 - Tres demostraciones inofensivas procesadas por el mismo motor real.
-- Interfaz adaptable, navegación con teclado y compatibilidad con movimiento reducido.
+- Interfaz adaptable, navegación con teclado y compatibilidad con movimiento reducido. Contraste y estructura de títulos revisados con axe-core según WCAG 2.1 AA.
+- La edición web se puede instalar como aplicación y funciona sin conexión después de la primera visita: guarda la aplicación y el motor, nunca los archivos analizados.
+- Página de **Privacidad y términos** dentro de la aplicación.
 - Análisis en un proceso separado con tiempo y concurrencia limitados.
 
 **Faro detecta indicadores; no certifica que un archivo sea seguro.** La puntuación no es una probabilidad. Un resultado parcial o no compatible aparece de forma explícita. Los pesos son heurísticos y no se han calibrado con phishing real; la [evaluación con muestras etiquetadas](docs/VALIDATION.md) documenta qué detecta y qué no.

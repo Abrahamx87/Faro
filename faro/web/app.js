@@ -48,14 +48,14 @@ function toast(message) {
 
 function navigate() {
   let page = location.hash.slice(1) || 'analizar';
-  if (!['analizar','historial','metodologia','proyecto'].includes(page)) page = 'analizar';
+  if (!['analizar','historial','metodologia','proyecto','privacidad'].includes(page)) page = 'analizar';
   document.querySelectorAll('.page').forEach(el => { el.hidden = el.id !== `page-${page}`; });
   document.querySelectorAll('.nav-item').forEach(el => {
     const active = el.dataset.page === page;
     el.classList.toggle('active', active);
     active ? el.setAttribute('aria-current','page') : el.removeAttribute('aria-current');
   });
-  $('breadcrumb').textContent = {analizar:'Analizar archivos',historial:'Historial',metodologia:'Cómo funciona',proyecto:'El proyecto'}[page];
+  $('breadcrumb').textContent = {analizar:'Analizar archivos',historial:'Historial',metodologia:'Cómo funciona',proyecto:'El proyecto',privacidad:'Privacidad y términos'}[page];
   document.title = `Faro — ${$('breadcrumb').textContent}`;
   if (page === 'historial') renderHistory();
 }
@@ -65,7 +65,7 @@ function renderHistory() {
   $('history-count').textContent = String(history.length);
   $('clear-history').disabled = history.length === 0;
   if (!history.length) {
-    $('history-content').innerHTML = `<div class="empty-state">${icon('clock')}<h3>Un espacio que tú controlas</h3><p>Al terminar un análisis, activa “Guardar un resumen” para conservar aquí sus datos básicos. El historial está desactivado por defecto.</p></div>`;
+    $('history-content').innerHTML = `<div class="empty-state">${icon('clock')}<h2>Un espacio que tú controlas</h2><p>Al terminar un análisis, activa “Guardar un resumen” para conservar aquí sus datos básicos. El historial está desactivado por defecto.</p></div>`;
     return;
   }
   $('history-content').innerHTML = `<div class="table-scroll"><table class="history-table"><thead><tr><th>Archivo</th><th>Resultado</th><th>Señales</th><th>Fecha</th></tr></thead><tbody>${history.map(r => `<tr><td>${esc(r.name)}<small>${esc(r.type)} · ${bytes(r.size)}</small></td><td><span class="badge ${colors[r.risk]}">${esc(riskLabels[r.risk])}</span><small>${esc(r.score)} puntos · ${esc(statusLabels[r.status] || 'Sin estado')}</small></td><td>${esc(r.count)}</td><td>${esc(new Date(r.date).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}))}</td></tr>`).join('')}</tbody></table></div>`;
