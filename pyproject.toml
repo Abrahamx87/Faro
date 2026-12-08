@@ -18,4 +18,4 @@ faro = "faro.__main__:main"
 include = ["faro*"]
 
 [tool.setuptools.package-data]
-faro = ["web/*", "samples/*"]
+faro = ["web/*", "web/fonts/*", "samples/*"]
