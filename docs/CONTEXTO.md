@@ -65,7 +65,7 @@ Flujo de un análisis: la interfaz envía los bytes (API local o Web Worker) →
 3. **Cambios pequeños y descritos.** Commits en español con prefijo convencional (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `build:`, `chore:`) y, si lo hizo una IA, su línea `Co-Authored-By`.
 4. **Verifica antes del PR:**
    - Pruebas: `PYTHONPATH=. python -m unittest discover -s tests -v` (o `python -m unittest discover -s tests -v` tras `pip install -e .`).
-   - Interfaz: `python -m faro serve`, prueba las tres demostraciones y un archivo propio en escritorio (≈1366 px) y móvil (≈390 px); sin errores de consola ni desbordamiento horizontal.
+   - Interfaz: `python -m faro serve`, prueba las cuatro demostraciones y un archivo propio en escritorio (≈1366 px) y móvil (≈390 px); sin errores de consola ni desbordamiento horizontal.
    - Edición web: `pip install -r requirements.txt`, `npm ci`, `npm run build:web` y sirve `dist/` con `python -m http.server 8765 --directory dist`.
 5. **Abre el PR** con tres secciones: *Problema*, *Cambios* y *Cómo lo verifiqué* (di también qué **no** pudiste verificar).
 6. **Espera la CI en verde.** Las pruebas corren en Linux y Windows con Python 3.10 y 3.12.
@@ -95,11 +95,11 @@ Flujo de un análisis: la interfaz envía los bytes (API local o Web Worker) →
 
 ## 7. Estado actual
 
-Al **2026-12-07** (versión **1.0.0**):
+Al **2026-12-07** (versión **1.1.0**):
 
-- **En producción:** edición web en GitHub Pages con portada visual, 20 reglas visibles, historial opcional y reporte imprimible. `main` coincide con lo desplegado.
+- **En producción:** edición web en GitHub Pages con portada visual, 25 reglas, correos `.eml`, análisis por lotes, uso sin conexión (service worker), página de privacidad y términos, historial opcional y reporte imprimible.
 - **Calidad:** 37 pruebas automatizadas más la evaluación reproducible (`scripts/evaluate.py`); CI en Linux y Windows con Python 3.10 y 3.12.
-- **Verificado a mano:** las tres demostraciones (0, 60 y 30 puntos), carga de un `.csv` inocuo (0 puntos), `factura.pdf.exe` binario (+40, medio) y una norma ISO 27002 en PDF de 164 páginas (completo, riesgo bajo, ≈4.6 s).
+- **Verificado a mano:** las cuatro demostraciones (0, 60, 30 y 100 puntos), un lote de 7 archivos con exportación CSV, el modo sin conexión y axe-core sin violaciones; carga de un `.csv` inocuo (0 puntos), `factura.pdf.exe` binario (+40, medio) y una norma ISO 27002 en PDF de 164 páginas (completo, riesgo bajo, ≈4.6 s).
 - **Sin verificar:** pruebas de usabilidad con personas; la edición web en navegadores móviles distintos de Chrome (p. ej. Safari); impresión en móvil; eficacia contra phishing real. La precisión y los falsos positivos se midieron solo con un corpus sintético y archivos legítimos reales, no con phishing real (ver [VALIDATION.md](VALIDATION.md)).
 
 ## 8. Próximos pasos sugeridos
@@ -115,7 +115,7 @@ No son compromisos; priorízalos con Abraham.
 ## 9. Lista de comprobación para la entrega
 
 - [ ] Abrir https://abrahamx87.github.io/Faro/ y esperar "Motor listo en tu navegador".
-- [ ] Las tres demostraciones muestran 0, 60 y 30 puntos; la portada se oculta al analizar y vuelve con "Nuevo análisis".
+- [ ] Las cuatro demostraciones muestran 0, 60, 30 y 100 puntos; la portada se oculta al analizar y vuelve con "Nuevo análisis".
 - [ ] Subir un archivo propio y exportar el reporte JSON y el PDF (Imprimir / PDF).
 - [ ] El historial está desactivado por defecto y se borra con "Borrar historial".
 - [ ] `main` sin PR abiertos a medias; CI en verde; README y este documento al día.
@@ -138,3 +138,4 @@ Agrega una fila **al final** por sesión de trabajo.
 | 2026-11-05 | Claude | Pulido de movimiento: `:active` en botones, hover solo con mouse, tarjetas de pasos sin elevarse, entrada suave de toast y resultados, scroll del reinicio respeta movimiento reducido, spinner y barra con movimiento reducido, `pulse-dot` sin animar `box-shadow` | #5 | Revisar a mano en celular real tras el despliegue |
 | 2026-11-08 | Claude | Pulido v2: `text-wrap` equilibrado en títulos, transiciones específicas y `:active` en demostraciones y pestañas, cifras tabulares, botón para pausar la animación del héroe (WCAG 2.2.2) | (este PR) | Revisar la vista previa antes de fusionar; sin cambios en el motor ni en las reglas |
 | 2026-12-07 | Claude | Versión 1.0.0: se quitan las marcas de prototipo (interfaz, README, SECURITY, CI, docs); evaluación reproducible con corpus etiquetado y archivos reales (`scripts/evaluate.py`, `docs/evaluacion-resultados.json`); corrección de falsos positivos con fragmentos HTML y texto con extensión .html; CHANGELOG | (este PR) | Pendiente: estudio de usabilidad con personas y evaluación con phishing real |
+| 2026-12-07 | Claude | Versión 1.1.0 para uso profesional: accesibilidad WCAG 2.1 AA (axe sin violaciones), privacidad y términos, PWA sin conexión, correos `.eml` (4 reglas), regla `html.script_exfil`, análisis por lotes en web y CLI (`--format`, `--fail-on`), guía `docs/EMPRESAS.md`, evaluación de 210 muestras | #8 y siguiente | Pendiente: activar el reporte privado de vulnerabilidades en GitHub; probar la instalación como app en un celular real |
