@@ -1,0 +1,45 @@
+Return-Path: <avisos@notificaciones-cliente.example.invalid>
+Received: from mx.notificaciones-cliente.example.invalid (mx.notificaciones-cliente.example.invalid [192.0.2.25])
+	by mx.correo-empresa.example.invalid; Mon, 7 Dec 2026 09:12:03 -0600
+Authentication-Results: mx.correo-empresa.example.invalid;
+	spf=fail smtp.mailfrom=notificaciones-cliente.example.invalid;
+	dkim=none; dmarc=fail header.from=notificaciones-cliente.example.invalid
+From: "seguridad@bancoazul.example.com" <avisos@notificaciones-cliente.example.invalid>
+Reply-To: <atencion@respuesta-rapida.example.invalid>
+To: <cliente@correo-empresa.example.invalid>
+Subject: =?utf-8?q?Urgente=3A_verifica_tu_cuenta?=
+Date: Mon, 7 Dec 2026 09:11:58 -0600
+Message-ID: <muestra-faro-0001@notificaciones-cliente.example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="faro-muestra"
+
+--faro-muestra
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<html><body><p>Estimado cliente:</p><p>Detectamos un acceso inusual y su cuenta suspendida se cerrará en las próximas 24 horas.</p>
+<p>Verifique sus datos en <a href="https://verifica-acceso.example.invalid/banco">https://www.bancoazul.example.com/seguridad</a>.</p>
+<p>Adjuntamos su estado de cuenta.</p><p>Atentamente,<br>Seguridad Banco Azul</p></body></html>
+--faro-muestra
+Content-Type: application/pdf; name="estado_de_cuenta.pdf"
+Content-Disposition: attachment; filename="estado_de_cuenta.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjMKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgKHB5cGRmKQovVGl0bGUgKERvY3Vt
+ZW50byBkZSBjbGFzZSBcMDU1IEZhcm8pCi9BdXRob3IgKEVxdWlwbyBGYXJvKQo+PgplbmRvYmoK
+MiAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWyA0IDAgUiBdCj4+CmVuZG9i
+agozIDAgb2JqCjw8Ci9UeXBlIC9DYXRhbG9nCi9QYWdlcyAyIDAgUgo+PgplbmRvYmoKNCAwIG9i
+ago8PAovVHlwZSAvUGFnZQovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSA1IDAgUgo+Pgo+Pgov
+TWVkaWFCb3ggWyAwLjAgMC4wIDYxMiA3OTIgXQovUGFyZW50IDIgMCBSCi9Db250ZW50cyA2IDAg
+Ugo+PgplbmRvYmoKNSAwIG9iago8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTEKL0Jhc2VG
+b250IC9IZWx2ZXRpY2EKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0xlbmd0aCAyNjUKPj4Kc3RyZWFt
+CkJUIC9GMSAyMiBUZiA3MCA3MDAgVGQgKEZhcm8gLSBEb2N1bWVudG8gZGUgY2xhc2UpIFRqIC9G
+MSAxMiBUZiAwIC0zNSBUZCAoTXVlc3RyYSBlZHVjYXRpdmEgaW5vZmVuc2l2YSBwYXJhIHByb2Jh
+ciBlbCBhbmFsaXphZG9yLikgVGogMCAtMjIgVGQgKEluZ2VuaWVyaWEgZW4gQ2liZXJzZWd1cmlk
+YWQgLSBUZWMgZGUgTW9yZWxpYSkgVGogMCAtMjIgVGQgKFNpbiBmb3JtdWxhcmlvcywgZW5sYWNl
+cywgc2NyaXB0cyBvIGFyY2hpdm9zIGFkanVudG9zLikgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4
+cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDEx
+NCAwMDAwMCBuIAowMDAwMDAwMTczIDAwMDAwIG4gCjAwMDAwMDAyMjIgMDAwMDAgbiAKMDAwMDAw
+MDM1NCAwMDAwMCBuIAowMDAwMDAwNDI0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNwovUm9v
+dCAzIDAgUgovSW5mbyAxIDAgUgo+PgpzdGFydHhyZWYKNzQwCiUlRU9GCg==
+--faro-muestra--

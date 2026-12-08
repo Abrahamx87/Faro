@@ -19,14 +19,19 @@ MAX_MEMBERS = 500
 MAX_URLS = 200
 MAX_PAGES = 500
 PDF_TEXT_SECONDS = 7  # presupuesto de tiempo para leer texto; deja margen al límite de 15 s del proceso
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 URL_RE = re.compile(r"https?://[^\s<>\"'\x00-\x20]+", re.I)
 TEXT_EXTENSIONS = {"", ".txt", ".text", ".md", ".csv", ".tsv", ".json", ".log", ".xml", ".ini", ".yaml", ".yml", ".eml"}
 EXTENSIONS = {"pdf": {".pdf"}, "html": {".html", ".htm", ".xhtml"}, "text": TEXT_EXTENSIONS,
-              "docx": {".docx", ".docm"}, "xlsx": {".xlsx", ".xlsm"}, "pptx": {".pptx", ".pptm"}}
+              "docx": {".docx", ".docm"}, "xlsx": {".xlsx", ".xlsm"}, "pptx": {".pptx", ".pptm"},
+              "eml": TEXT_EXTENSIONS}
 LABELS = {"pdf": "Documento PDF", "html": "Documento HTML", "text": "Texto UTF-8",
           "docx": "Documento de Word", "xlsx": "Libro de Excel", "pptx": "Presentación PowerPoint",
-          "zip": "Archivo ZIP", "unknown": "Formato no compatible"}
+          "eml": "Correo electrónico", "zip": "Archivo ZIP", "unknown": "Formato no compatible"}
+MAX_ATTACHMENTS = 10
+EMAIL_HEADERS = {"from", "to", "cc", "subject", "date", "received", "return-path", "message-id", "mime-version",
+                 "delivered-to", "reply-to", "content-type", "x-mailer", "authentication-results", "dkim-signature"}
+RISKY_ATTACHMENT = re.compile(r"\.(?:exe|scr|com|pif|bat|cmd|ps1|vbs|vbe|js|jse|wsf|hta|lnk|msi|jar|iso|img|vhd|cpl|reg)$", re.I)
 
 
 class LimitReached(ValueError):
@@ -105,11 +110,15 @@ class HTMLIndicators(HTMLParser):
         self.text = []
         self.skip = 0
         self.anchor = None
+        self.in_script = False
+        self.scripts = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script", "style"):
             self.skip += 1
+        if tag == "script":
+            self.in_script = True
         if tag == "form":
             self.form = {"action": a.get("action", ""), "password": False}
             self.forms.append(self.form)
@@ -132,6 +141,8 @@ class HTMLIndicators(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self.skip = max(0, self.skip - 1)
+        if tag == "script":
+            self.in_script = False
         if tag == "form":
             self.form = None
         if tag == "a" and self.anchor:
@@ -146,6 +157,8 @@ class HTMLIndicators(HTMLParser):
             self.anchor = None
 
     def handle_data(self, data):
+        if self.in_script and sum(map(len, self.scripts)) < 200_000:
+            self.scripts.append(data)
         if not self.skip:
             self.text.append(data)
             if self.anchor:
@@ -177,8 +190,135 @@ def _html(data, f):
         if form["password"] and form["action"].strip().startswith(("http://", "https://", "//")):
             f.add("html.credential_destination", "Contraseña enviada a un destino de red", "high", 35,
                   "El formulario del archivo puede enviar credenciales fuera del documento. Confirma su legitimidad por otro medio.", form["action"])
+    script = "\n".join(parser.scripts)
+    if (re.search(r"\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket)\b|\$\.(?:post|ajax)\(", script)
+            and re.search(r"\.value\b|\bFormData\(|\.elements\b", script)):
+        targets = [m[0].rstrip(".,;)}]'\"") for m in URL_RE.finditer(script)]
+        if targets:
+            for target in targets[:20]:
+                f.link(target, "HTML: script")
+            f.add("html.script_exfil", "Script que envía lo que escribes a un destino de red", "high", 30,
+                  "Un script del archivo lee lo que se escribe en la página y lo envía a otro sitio, sin usar un formulario visible.", ", ".join(targets[:3]))
     _scan_text(" ".join(parser.text), f, "Texto visible HTML")
-    return {"forms": len(parser.forms), "password_fields": parser.passwords}
+    return {"forms": len(parser.forms), "password_fields": parser.passwords, "scripts": len(parser.scripts)}
+
+
+def _looks_like_email(data):
+    head = data[:16384].decode("latin-1")
+    block = re.split(r"\r?\n\r?\n", head, maxsplit=1)[0]
+    names = [m.group(1).lower() for m in re.finditer(r"^([A-Za-z][A-Za-z0-9-]{1,40}):", block, re.M)]
+    return bool(names) and re.match(r"[A-Za-z][A-Za-z0-9-]{1,40}:", head) is not None \
+        and "from" in names and len(EMAIL_HEADERS.intersection(names)) >= 3
+
+
+def _base_domain(domain):
+    parts = [p for p in domain.lower().strip(".").split(".") if p]
+    if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in ("com", "org", "net", "gob", "edu", "co", "ac", "gov"):
+        return ".".join(parts[-3:])
+    # Dominios reservados para documentación y pruebas (RFC 2606): example.com, *.example.invalid…
+    if len(parts) >= 3 and (parts[-2] == "example" or parts[-1] in ("invalid", "test", "example")):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def _email(data, f, depth):
+    import email
+    import email.header
+    from email import policy
+    from email.utils import getaddresses
+    msg = email.message_from_bytes(data, policy=policy.compat32)
+
+    def header(name):
+        values = msg.get_all(name) or []
+        out = []
+        for value in values:
+            try:
+                out.append(str(email.header.make_header(email.header.decode_header(str(value)))))
+            except Exception:
+                out.append(str(value))
+        return out
+
+    sender = getaddresses(header("From"))
+    name, address = sender[0] if sender else ("", "")
+    domain = address.rsplit("@", 1)[-1].lower() if "@" in address else ""
+    reply = [a for _, a in getaddresses(header("Reply-To")) if "@" in a]
+    for other in reply:
+        if domain and _base_domain(other.rsplit("@", 1)[-1]) != _base_domain(domain):
+            f.add("email.reply_to_mismatch", "Las respuestas van a otro dominio", "medium", 15,
+                  "Si respondes, el mensaje llegará a un dominio distinto al del remitente. Es común en fraudes que piden contestar con datos.",
+                  f"De: {address} · Responder a: {other}")
+    shown = re.findall(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)|\b((?:[\w-]+\.)+(?:com|net|org|mx|gob|edu|io|co|es))\b", name, re.I)
+    for at_domain, plain in shown:
+        claimed = (at_domain or plain).lower()
+        if domain and _base_domain(claimed) != _base_domain(domain):
+            f.add("email.display_name_spoof", "El nombre del remitente aparenta otra dirección", "high", 25,
+                  "El nombre visible muestra un dominio diferente al de la dirección real que envió el correo.",
+                  f"Nombre: {name} · Dirección real: {address}")
+    failures = []
+    for result in header("Authentication-Results"):
+        failures += [f"{k.lower()}={v.lower()}" for k, v in re.findall(r"\b(spf|dkim|dmarc)\s*=\s*(fail|softfail|permerror)\b", result, re.I)]
+    if failures:
+        f.add("email.auth_fail", "El remitente no pasó la verificación", "high", 30,
+              "El servidor que recibió el correo registró una falla de SPF, DKIM o DMARC. Si ese encabezado lo añadió el servidor de tu organización, indica una posible suplantación.",
+              ", ".join(sorted(set(failures))))
+    subject = (header("Subject") or [""])[0]
+    _scan_text(subject, f, "Asunto del correo")
+
+    attachments, parts, expanded = [], 0, 0
+    for part in msg.walk():
+        if part.is_multipart():
+            continue
+        parts += 1
+        if parts > MAX_MEMBERS:
+            f.warn("El correo tiene demasiadas partes; el análisis es parcial.")
+            break
+        ctype = part.get_content_type()
+        filename = part.get_filename()
+        disposition = (part.get("Content-Disposition") or "").split(";")[0].strip().lower()
+        payload = part.get_payload(decode=True) or b""
+        expanded += len(payload)
+        if expanded > MAX_EXPANDED:
+            raise LimitReached("El contenido decodificado del correo supera el límite de análisis.")
+        if filename or disposition == "attachment":
+            attachments.append((filename or "adjunto sin nombre", payload, ctype))
+            continue
+        charset = part.get_content_charset() or "utf-8"
+        try:
+            text = payload.decode(charset, errors="replace")
+        except LookupError:
+            text = payload.decode("utf-8", errors="replace")
+        if ctype == "text/html":
+            _html(text.encode("utf-8"), f)
+        elif ctype.startswith("text/"):
+            _scan_text(text, f, "Cuerpo del correo")
+
+    summary = []
+    for index, (filename, payload, ctype) in enumerate(attachments):
+        if index >= MAX_ATTACHMENTS:
+            f.warn(f"El correo tiene más de {MAX_ATTACHMENTS} adjuntos; los demás no se analizaron.")
+            break
+        if RISKY_ATTACHMENT.search(filename):
+            f.add("email.dangerous_attachment", "Adjunto que puede ejecutar código", "high", 35,
+                  "El tipo de este adjunto puede ejecutar programas o scripts al abrirse. Los correos legítimos rara vez lo envían.", filename)
+        entry = {"name": filename[:180], "size": len(payload), "type": ctype}
+        if depth == 0 and payload:
+            sub = analyze(payload, filename, _depth=1)
+            entry.update(score=sub["score"], status=sub["status"], kind=sub["file"]["type"])
+            for signal in sub["signals"]:
+                for evidence in signal["evidence"] or [""]:
+                    f.add(signal["id"], signal["title"], signal["severity"], signal["weight"], signal["explanation"],
+                          f"Adjunto {filename}: {evidence}")
+            for link in sub["links"]:
+                f.link(link["url"], f"Adjunto {filename}: {link['source']}")
+            for warning in sub["warnings"]:
+                f.warn(f"Adjunto {filename}: {warning}")
+        elif payload:
+            f.warn(f"El adjunto {filename} está dentro de otro correo y no se analizó.")
+        summary.append(entry)
+    return {"from": address[:200], "display_name": name[:200], "reply_to": ", ".join(reply)[:200],
+            "subject": subject[:200], "date": (header("Date") or [""])[0][:80], "parts": parts,
+            "authentication": ", ".join(sorted(set(failures))) or ("sin fallas registradas" if header("Authentication-Results") else "sin encabezado"),
+            "attachments": summary}
 
 
 def _pdf(data, f):
@@ -302,7 +442,7 @@ def _office(z, f):
     return {"xml_parts": parts, "container_entries": len(z.infolist())}
 
 
-def analyze(data: bytes, filename: str):
+def analyze(data: bytes, filename: str, _depth: int = 0):
     started = time.perf_counter()
     if not data or len(data) > MAX_BYTES:
         raise ValueError("Selecciona un archivo no vacío de hasta 10 MiB.")
@@ -327,6 +467,8 @@ def analyze(data: bytes, filename: str):
                     if any(n.startswith(prefix) for n in names):
                         kind = candidate
                         break
+        elif _looks_like_email(data):
+            kind = "eml"
         else:
             text = data.decode("utf-8-sig", errors="strict")
             if not text:
@@ -353,9 +495,11 @@ def analyze(data: bytes, filename: str):
             details = {"characters": len(text)}
         elif kind in ("docx", "xlsx", "pptx"):
             details = _office(z, f)
+        elif kind == "eml":
+            details = _email(data, f, _depth)
         else:
             status = "unsupported"
-            f.warn("Formato fuera del alcance: no se evaluó su contenido. Se admiten PDF, HTML, TXT y Office Open XML; no ZIP genérico, Office antiguo, imágenes, ejecutables ni accesos directos.")
+            f.warn("Formato fuera del alcance: no se evaluó su contenido. Se admiten PDF, HTML, texto, correos (.eml) y Office Open XML; no ZIP genérico, Office antiguo, imágenes, ejecutables ni accesos directos.")
     except UnicodeDecodeError:
         status = "unsupported"
         f.warn("Formato binario o codificación fuera del alcance de Faro.")

@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_FILES = ('pyodide.mjs', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json', 'package.json')
-SAMPLES = ('legitimo.pdf', 'verificacion.html', 'contenido_disfrazado.pdf')
+SAMPLES = ('legitimo.pdf', 'verificacion.html', 'contenido_disfrazado.pdf', 'correo_sospechoso.eml')
 SITE = 'https://abrahamx87.github.io/Faro/'
 HEAD_TAGS = (
     '<link rel="manifest" href="./manifest.webmanifest">'

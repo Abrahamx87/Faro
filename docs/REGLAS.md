@@ -13,6 +13,7 @@ Umbrales de lectura: 0–19 pocas señales · 20–49 revisión recomendada · 5
 | `html.link_mismatch` | El texto del enlace muestra una dirección y el destino es otro dominio | Alta | 25 | Enlaces de seguimiento o acortadores de correo legítimo |
 | `html.hidden_frame` | `iframe` oculto (ancho 0, `display:none` o `hidden`) | Media | 15 | Marcos de analítica o de integración |
 | `html.redirect` | `meta refresh`: el documento cambia de página automáticamente | Media | 10 | Páginas de migración o de cortesía |
+| `html.script_exfil` | Un script lee lo escrito en la página (`.value`, `FormData`) y lo envía con `fetch`, `XMLHttpRequest`, `sendBeacon` o `WebSocket` a una URL absoluta | Alta | 30 | Páginas guardadas con formularios de contacto o buscadores que usan JavaScript |
 | `pdf.javascript` | Acción `/JavaScript` o clave `/JS` en el PDF | Media | 20 | Formularios PDF con validación |
 | `pdf.launch` | Acción `/Launch` que intenta abrir un recurso externo | Alta | 45 | Poco frecuente en documentos legítimos |
 | `pdf.embedded` | Archivos internos dentro del PDF (no se analizan) | Media | 15 | Portafolios PDF y adjuntos legítimos |
@@ -26,6 +27,12 @@ Umbrales de lectura: 0–19 pocas señales · 20–49 revisión recomendada · 5
 | `url.idn` | Dominio internacionalizado (`xn--`) | Baja | 5 | Dominios legítimos con caracteres no ASCII |
 | `url.port` | Puerto distinto de 80 y 443 | Baja | 5 | Servicios de desarrollo y paneles de administración |
 | `text.urgency` | Frases como “urgente”, “verifica tu cuenta” o “cuenta suspendida” | Baja | 5 | Avisos legítimos de seguridad |
+| `email.display_name_spoof` | El nombre visible del remitente muestra una dirección o dominio distinto al de la dirección real | Alta | 25 | Servicios que envían en nombre de otro ("Ana vía Plataforma") |
+| `email.reply_to_mismatch` | `Reply-To` apunta a un dominio distinto al del remitente | Media | 15 | Boletines y sistemas de tickets que reciben respuestas en otro dominio |
+| `email.auth_fail` | `Authentication-Results` registra `spf`, `dkim` o `dmarc` con `fail`, `softfail` o `permerror` | Alta | 30 | Reenvíos y listas de correo que rompen la firma; el encabezado también puede falsificarse si no lo añadió tu servidor |
+| `email.dangerous_attachment` | Adjunto con extensión que ejecuta código (`.exe`, `.js`, `.vbs`, `.hta`, `.lnk`, `.iso`, `.msi`…) | Alta | 35 | Instaladores enviados a propósito entre equipos técnicos |
+
+En los correos (`.eml`), los adjuntos compatibles se analizan con el mismo motor y sus señales se suman al correo con la evidencia `Adjunto nombre: …`; cada regla sigue sumando una sola vez.
 
 ## Cómo agregar una regla
 

@@ -1,22 +1,22 @@
 {
  "umbral": 20,
  "sintetico": {
-  "muestras": 145,
-  "VP": 55,
-  "FN": 15,
-  "FP": 20,
-  "VN": 55,
-  "precision": 0.733,
-  "sensibilidad": 0.786,
-  "tasa_falsos_positivos": 0.267,
-  "exactitud": 0.759
+  "muestras": 210,
+  "VP": 90,
+  "FN": 20,
+  "FP": 25,
+  "VN": 75,
+  "precision": 0.783,
+  "sensibilidad": 0.818,
+  "tasa_falsos_positivos": 0.25,
+  "exactitud": 0.786
  },
  "casos_directos": {
-  "muestras": 90,
-  "VP": 45,
+  "muestras": 130,
+  "VP": 70,
   "FN": 0,
   "FP": 0,
-  "VN": 45,
+  "VN": 60,
   "precision": 1.0,
   "sensibilidad": 1.0,
   "tasa_falsos_positivos": 0.0,
@@ -154,10 +154,12 @@
   {
    "name": "evasivo_js_0.html",
    "label": 1,
-   "category": "evasivo: envío con JavaScript",
-   "score": 0,
-   "flag": false,
-   "signals": []
+   "category": "envío con JavaScript (caso de la evaluación 1.0 que originó la regla)",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
   },
   {
    "name": "evasivo_texto_0.txt",
@@ -174,6 +176,130 @@
    "score": 0,
    "flag": false,
    "signals": []
+  },
+  {
+   "name": "evasivo_jquery_0.html",
+   "label": 1,
+   "category": "evasivo: envío con jQuery .val()",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_xhr_0.html",
+   "label": 1,
+   "category": "envío con XMLHttpRequest y FormData",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
+  },
+  {
+   "name": "correo_nombre_falso_0.eml",
+   "label": 1,
+   "category": "correo: nombre de remitente engañoso",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "email.display_name_spoof"
+   ]
+  },
+  {
+   "name": "correo_autenticacion_0.eml",
+   "label": 1,
+   "category": "correo: falla de SPF/DMARC",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
+  },
+  {
+   "name": "correo_adjunto_js_0.eml",
+   "label": 1,
+   "category": "correo: adjunto ejecutable",
+   "score": 100,
+   "flag": true,
+   "signals": [
+    "email.dangerous_attachment",
+    "file.double_extension",
+    "file.extension_mismatch"
+   ]
+  },
+  {
+   "name": "correo_adjunto_html_0.eml",
+   "label": 1,
+   "category": "correo: adjunto HTML que pide contraseña",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "correo_respuesta_0.eml",
+   "label": 1,
+   "category": "evasivo: correo solo con respuesta desviada",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "email.reply_to_mismatch",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "correo_parecido_0.eml",
+   "label": 1,
+   "category": "evasivo: correo de dominio parecido con autenticación correcta",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_interno_0.eml",
+   "label": 0,
+   "category": "legítimo: correo interno",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_boletin_0.eml",
+   "label": 0,
+   "category": "legítimo: boletín por correo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_con_pdf_0.eml",
+   "label": 0,
+   "category": "legítimo: correo con PDF",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_tickets_0.eml",
+   "label": 0,
+   "category": "legítimo con regla: sistema de tickets",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "email.reply_to_mismatch"
+   ]
+  },
+  {
+   "name": "correo_lista_0.eml",
+   "label": 0,
+   "category": "legítimo con regla: lista de correo que rompe la firma",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
   },
   {
    "name": "boletin_0.html",
@@ -440,10 +566,12 @@
   {
    "name": "evasivo_js_1.html",
    "label": 1,
-   "category": "evasivo: envío con JavaScript",
-   "score": 0,
-   "flag": false,
-   "signals": []
+   "category": "envío con JavaScript (caso de la evaluación 1.0 que originó la regla)",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
   },
   {
    "name": "evasivo_texto_1.txt",
@@ -460,6 +588,130 @@
    "score": 0,
    "flag": false,
    "signals": []
+  },
+  {
+   "name": "evasivo_jquery_1.html",
+   "label": 1,
+   "category": "evasivo: envío con jQuery .val()",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_xhr_1.html",
+   "label": 1,
+   "category": "envío con XMLHttpRequest y FormData",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
+  },
+  {
+   "name": "correo_nombre_falso_1.eml",
+   "label": 1,
+   "category": "correo: nombre de remitente engañoso",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "email.display_name_spoof"
+   ]
+  },
+  {
+   "name": "correo_autenticacion_1.eml",
+   "label": 1,
+   "category": "correo: falla de SPF/DMARC",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
+  },
+  {
+   "name": "correo_adjunto_js_1.eml",
+   "label": 1,
+   "category": "correo: adjunto ejecutable",
+   "score": 100,
+   "flag": true,
+   "signals": [
+    "email.dangerous_attachment",
+    "file.double_extension",
+    "file.extension_mismatch"
+   ]
+  },
+  {
+   "name": "correo_adjunto_html_1.eml",
+   "label": 1,
+   "category": "correo: adjunto HTML que pide contraseña",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "correo_respuesta_1.eml",
+   "label": 1,
+   "category": "evasivo: correo solo con respuesta desviada",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "email.reply_to_mismatch",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "correo_parecido_1.eml",
+   "label": 1,
+   "category": "evasivo: correo de dominio parecido con autenticación correcta",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_interno_1.eml",
+   "label": 0,
+   "category": "legítimo: correo interno",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_boletin_1.eml",
+   "label": 0,
+   "category": "legítimo: boletín por correo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_con_pdf_1.eml",
+   "label": 0,
+   "category": "legítimo: correo con PDF",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_tickets_1.eml",
+   "label": 0,
+   "category": "legítimo con regla: sistema de tickets",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "email.reply_to_mismatch"
+   ]
+  },
+  {
+   "name": "correo_lista_1.eml",
+   "label": 0,
+   "category": "legítimo con regla: lista de correo que rompe la firma",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
   },
   {
    "name": "boletin_1.html",
@@ -726,10 +978,12 @@
   {
    "name": "evasivo_js_2.html",
    "label": 1,
-   "category": "evasivo: envío con JavaScript",
-   "score": 0,
-   "flag": false,
-   "signals": []
+   "category": "envío con JavaScript (caso de la evaluación 1.0 que originó la regla)",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
   },
   {
    "name": "evasivo_texto_2.txt",
@@ -746,6 +1000,130 @@
    "score": 0,
    "flag": false,
    "signals": []
+  },
+  {
+   "name": "evasivo_jquery_2.html",
+   "label": 1,
+   "category": "evasivo: envío con jQuery .val()",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_xhr_2.html",
+   "label": 1,
+   "category": "envío con XMLHttpRequest y FormData",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
+  },
+  {
+   "name": "correo_nombre_falso_2.eml",
+   "label": 1,
+   "category": "correo: nombre de remitente engañoso",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "email.display_name_spoof"
+   ]
+  },
+  {
+   "name": "correo_autenticacion_2.eml",
+   "label": 1,
+   "category": "correo: falla de SPF/DMARC",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
+  },
+  {
+   "name": "correo_adjunto_js_2.eml",
+   "label": 1,
+   "category": "correo: adjunto ejecutable",
+   "score": 100,
+   "flag": true,
+   "signals": [
+    "email.dangerous_attachment",
+    "file.double_extension",
+    "file.extension_mismatch"
+   ]
+  },
+  {
+   "name": "correo_adjunto_html_2.eml",
+   "label": 1,
+   "category": "correo: adjunto HTML que pide contraseña",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "correo_respuesta_2.eml",
+   "label": 1,
+   "category": "evasivo: correo solo con respuesta desviada",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "email.reply_to_mismatch",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "correo_parecido_2.eml",
+   "label": 1,
+   "category": "evasivo: correo de dominio parecido con autenticación correcta",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_interno_2.eml",
+   "label": 0,
+   "category": "legítimo: correo interno",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_boletin_2.eml",
+   "label": 0,
+   "category": "legítimo: boletín por correo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_con_pdf_2.eml",
+   "label": 0,
+   "category": "legítimo: correo con PDF",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_tickets_2.eml",
+   "label": 0,
+   "category": "legítimo con regla: sistema de tickets",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "email.reply_to_mismatch"
+   ]
+  },
+  {
+   "name": "correo_lista_2.eml",
+   "label": 0,
+   "category": "legítimo con regla: lista de correo que rompe la firma",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
   },
   {
    "name": "boletin_2.html",
@@ -1012,10 +1390,12 @@
   {
    "name": "evasivo_js_3.html",
    "label": 1,
-   "category": "evasivo: envío con JavaScript",
-   "score": 0,
-   "flag": false,
-   "signals": []
+   "category": "envío con JavaScript (caso de la evaluación 1.0 que originó la regla)",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
   },
   {
    "name": "evasivo_texto_3.txt",
@@ -1032,6 +1412,130 @@
    "score": 0,
    "flag": false,
    "signals": []
+  },
+  {
+   "name": "evasivo_jquery_3.html",
+   "label": 1,
+   "category": "evasivo: envío con jQuery .val()",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_xhr_3.html",
+   "label": 1,
+   "category": "envío con XMLHttpRequest y FormData",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
+  },
+  {
+   "name": "correo_nombre_falso_3.eml",
+   "label": 1,
+   "category": "correo: nombre de remitente engañoso",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "email.display_name_spoof"
+   ]
+  },
+  {
+   "name": "correo_autenticacion_3.eml",
+   "label": 1,
+   "category": "correo: falla de SPF/DMARC",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
+  },
+  {
+   "name": "correo_adjunto_js_3.eml",
+   "label": 1,
+   "category": "correo: adjunto ejecutable",
+   "score": 100,
+   "flag": true,
+   "signals": [
+    "email.dangerous_attachment",
+    "file.double_extension",
+    "file.extension_mismatch"
+   ]
+  },
+  {
+   "name": "correo_adjunto_html_3.eml",
+   "label": 1,
+   "category": "correo: adjunto HTML que pide contraseña",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "correo_respuesta_3.eml",
+   "label": 1,
+   "category": "evasivo: correo solo con respuesta desviada",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "email.reply_to_mismatch",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "correo_parecido_3.eml",
+   "label": 1,
+   "category": "evasivo: correo de dominio parecido con autenticación correcta",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_interno_3.eml",
+   "label": 0,
+   "category": "legítimo: correo interno",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_boletin_3.eml",
+   "label": 0,
+   "category": "legítimo: boletín por correo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_con_pdf_3.eml",
+   "label": 0,
+   "category": "legítimo: correo con PDF",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_tickets_3.eml",
+   "label": 0,
+   "category": "legítimo con regla: sistema de tickets",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "email.reply_to_mismatch"
+   ]
+  },
+  {
+   "name": "correo_lista_3.eml",
+   "label": 0,
+   "category": "legítimo con regla: lista de correo que rompe la firma",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
   },
   {
    "name": "boletin_3.html",
@@ -1298,10 +1802,12 @@
   {
    "name": "evasivo_js_4.html",
    "label": 1,
-   "category": "evasivo: envío con JavaScript",
-   "score": 0,
-   "flag": false,
-   "signals": []
+   "category": "envío con JavaScript (caso de la evaluación 1.0 que originó la regla)",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
   },
   {
    "name": "evasivo_texto_4.txt",
@@ -1318,6 +1824,130 @@
    "score": 0,
    "flag": false,
    "signals": []
+  },
+  {
+   "name": "evasivo_jquery_4.html",
+   "label": 1,
+   "category": "evasivo: envío con jQuery .val()",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_xhr_4.html",
+   "label": 1,
+   "category": "envío con XMLHttpRequest y FormData",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "html.script_exfil"
+   ]
+  },
+  {
+   "name": "correo_nombre_falso_4.eml",
+   "label": 1,
+   "category": "correo: nombre de remitente engañoso",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "email.display_name_spoof"
+   ]
+  },
+  {
+   "name": "correo_autenticacion_4.eml",
+   "label": 1,
+   "category": "correo: falla de SPF/DMARC",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
+  },
+  {
+   "name": "correo_adjunto_js_4.eml",
+   "label": 1,
+   "category": "correo: adjunto ejecutable",
+   "score": 100,
+   "flag": true,
+   "signals": [
+    "email.dangerous_attachment",
+    "file.double_extension",
+    "file.extension_mismatch"
+   ]
+  },
+  {
+   "name": "correo_adjunto_html_4.eml",
+   "label": 1,
+   "category": "correo: adjunto HTML que pide contraseña",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "correo_respuesta_4.eml",
+   "label": 1,
+   "category": "evasivo: correo solo con respuesta desviada",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "email.reply_to_mismatch",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "correo_parecido_4.eml",
+   "label": 1,
+   "category": "evasivo: correo de dominio parecido con autenticación correcta",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_interno_4.eml",
+   "label": 0,
+   "category": "legítimo: correo interno",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_boletin_4.eml",
+   "label": 0,
+   "category": "legítimo: boletín por correo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_con_pdf_4.eml",
+   "label": 0,
+   "category": "legítimo: correo con PDF",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "correo_tickets_4.eml",
+   "label": 0,
+   "category": "legítimo con regla: sistema de tickets",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "email.reply_to_mismatch"
+   ]
+  },
+  {
+   "name": "correo_lista_4.eml",
+   "label": 0,
+   "category": "legítimo con regla: lista de correo que rompe la firma",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "email.auth_fail"
+   ]
   },
   {
    "name": "boletin_4.html",

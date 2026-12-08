@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const asset = (path) => new URL(path, document.baseURI);
-  const demos = new Set(['legitimo.pdf', 'verificacion.html', 'contenido_disfrazado.pdf']);
+  const demos = new Set(['legitimo.pdf', 'verificacion.html', 'contenido_disfrazado.pdf', 'correo_sospechoso.eml']);
   let worker = null;
   let ready = null;
   let sequence = 0;
