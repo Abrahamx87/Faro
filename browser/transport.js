@@ -71,4 +71,10 @@
       return request('analyze', {name, bytes}, 15000, [bytes]);
     },
   };
+  // Uso sin conexión: guarda la aplicación y el motor (no los archivos analizados).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(asset('./sw.js')).catch(() => {});
+    });
+  }
 })();
