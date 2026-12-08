@@ -6,11 +6,11 @@
 
 **Claridad antes de abrir.**
 
-Analizador local de señales de phishing en archivos. Versión 1.0 con reportes explicables, interfaz en español y código abierto.
+Analizador local de señales de phishing en archivos y correos. Reportes explicables, interfaz en español, uso sin conexión y código abierto.
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-347a91?style=flat-square)
 ![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-0e766e?style=flat-square)
-![Versión 1.0.0](https://img.shields.io/badge/Versi%C3%B3n-1.0.0-0e766e?style=flat-square)
+![Versión 1.1.0](https://img.shields.io/badge/Versi%C3%B3n-1.1.0-0e766e?style=flat-square)
 
 </div>
 
@@ -24,14 +24,14 @@ Para desarrollar esa edición, instala las dependencias Python de `requirements.
 
 ## Lo que ya funciona
 
-- Carga por selección o arrastre, con límite de 10 MiB.
+- Carga por selección o arrastre de uno o varios archivos (hasta 20 por lote, 10 MiB cada uno), con tabla resumen y exportación CSV/JSON del lote.
 - Identificación inicial del formato por contenido y estructura.
-- Analizadores de PDF, HTML, TXT y Office Open XML (DOCX/XLSX/PPTX y variantes con macros).
+- Analizadores de PDF, HTML, TXT, correos `.eml` (remitente, respuesta, SPF/DKIM/DMARC registrados, cuerpo y adjuntos) y Office Open XML (DOCX/XLSX/PPTX y variantes con macros).
 - Reglas con puntaje, explicación y evidencia. Cada regla suma una sola vez.
 - Huella SHA-256, enlaces desactivados y reporte descargable en JSON.
 - Reporte imprimible mediante el diálogo del navegador: **Imprimir / PDF → Guardar como PDF**.
 - Historial opcional de resúmenes, guardado exclusivamente en el navegador.
-- Tres demostraciones inofensivas procesadas por el mismo motor real.
+- Cuatro demostraciones inofensivas procesadas por el mismo motor real, incluido un correo de suplantación.
 - Interfaz adaptable, navegación con teclado y compatibilidad con movimiento reducido. Contraste y estructura de títulos revisados con axe-core según WCAG 2.1 AA.
 - La edición web se puede instalar como aplicación y funciona sin conexión después de la primera visita: guarda la aplicación y el motor, nunca los archivos analizados.
 - Página de **Privacidad y términos** dentro de la aplicación.
@@ -85,7 +85,15 @@ python -m faro analyze documento.pdf
 python -m faro analyze documento.pdf > reporte.json
 ```
 
-Sin activar el entorno, sustituye `python` por `.venv/bin/python` en Linux/macOS o `.venv\Scripts\python` en Windows. La salida es JSON; los errores de entrada y de recursos terminan con código 2.
+Varios archivos o carpetas, con formatos para hojas de cálculo y automatizaciones:
+
+```bash
+python -m faro analyze adjuntos/ -r --format tabla
+python -m faro analyze adjuntos/ -r --format csv > reporte.csv
+python -m faro analyze correo.eml --fail-on high   # código 3 si algún archivo llega a precaución alta
+```
+
+Sin activar el entorno, sustituye `python` por `.venv/bin/python` en Linux/macOS o `.venv\Scripts\python` en Windows. Con un solo archivo la salida es el reporte JSON completo. Códigos de salida: 0 sin incidencias, 2 errores de entrada o de recursos, 3 cuando `--fail-on` encuentra un archivo del nivel indicado. Guía para organizaciones: [docs/EMPRESAS.md](docs/EMPRESAS.md).
 
 ## Alcance y límites
 
@@ -94,6 +102,7 @@ Sin activar el entorno, sustituye `python` por `.venv/bin/python` en Linux/macOS
 | PDF | Objetos, acciones, enlaces URI y texto | Texto de hasta 500 páginas dentro de un presupuesto de tiempo; sin OCR; no inspecciona adjuntos internos ni PDF cifrado |
 | HTML | Formularios, contraseñas, enlaces, redirecciones y marcos ocultos | Revisión estática; no ejecuta JavaScript; HTML malformado u ofuscado puede evadir reglas |
 | TXT y texto plano (`.txt`, `.md`, `.csv`, `.json`, `.log`…) | Enlaces y lenguaje de urgencia | Texto UTF-8, sin OCR |
+| Correo (`.eml`) | Remitente y nombre visible, `Reply-To`, `Authentication-Results`, cuerpo HTML/texto y adjuntos | Hasta 10 adjuntos; no consulta SPF/DKIM/DMARC por internet, solo lee lo que registró el servidor; no analiza correos dentro de correos; Outlook `.msg` no es compatible |
 | DOCX / XLSX / PPTX | XML, relaciones externas, presencia de macros y objetos embebidos | Sin descompilar macros ni inspeccionar objetos internos; no interpreta todos los campos, fórmulas o funciones de Office |
 | ZIP genérico, Office antiguo, ejecutables, imágenes, LNK | Identificación inicial y nombre | Contenido no evaluado |
 
@@ -118,11 +127,11 @@ Las pruebas usan archivos sintéticos e inofensivos. Comprueban parsers, detecci
 ## Evaluación
 
 ```bash
-python scripts/evaluate.py                       # corpus sintético etiquetado (145 muestras)
+python scripts/evaluate.py                       # corpus sintético etiquetado (210 muestras)
 python scripts/evaluate.py --real-dir RUTA       # añade archivos legítimos reales para medir falsos positivos
 ```
 
-Con un umbral fijado de antemano (20 puntos), las 90 muestras directas del corpus se clasifican sin error; las muestras evasivas y los legítimos que activan reglas muestran los límites del enfoque (sensibilidad 0.786 y 26.7 % de falsos positivos en el corpus completo). Detalles y salvedades en [VALIDATION.md](docs/VALIDATION.md).
+Con un umbral fijado de antemano (20 puntos), las 130 muestras directas del corpus se clasifican sin error; las muestras evasivas y los legítimos que activan reglas muestran los límites del enfoque (sensibilidad 0.818 y 25 % de falsos positivos en el corpus completo; 0.7 % de falsos positivos en 300 archivos legítimos reales). Detalles y salvedades en [VALIDATION.md](docs/VALIDATION.md).
 
 ## Estructura
 
@@ -133,7 +142,7 @@ faro/
   worker.py          Límites del proceso y protocolo en memoria
   server.py          API local e interfaz web
   web/               HTML, CSS y JavaScript sin dependencias externas
-  samples/           Tres archivos inofensivos de demostración
+  samples/           Cuatro archivos inofensivos de demostración
 tests/               Pruebas del motor y la API
 docs/                Arquitectura, validación, catálogo de reglas (REGLAS.md) y guía de exposición
 ```

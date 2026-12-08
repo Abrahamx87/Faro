@@ -2,7 +2,7 @@
 
 ## Preparación
 
-Instala la dependencia antes de clase, inicia `python -m faro serve` y abre http://127.0.0.1:8765. Prueba las tres demostraciones. Una vez instalado, el funcionamiento habitual no necesita internet. Si vas a compartir la pantalla, revisa que el historial no muestre nombres privados.
+Instala la dependencia antes de clase, inicia `python -m faro serve` y abre http://127.0.0.1:8765. Prueba las cuatro demostraciones. Una vez instalado, el funcionamiento habitual no necesita internet. Si vas a compartir la pantalla, revisa que el historial no muestre nombres privados.
 
 ## 1. Problema y propuesta · 30 segundos
 
@@ -27,6 +27,12 @@ Abre **Enlaces**. Aclara que `.invalid` identifica un destino de demostración, 
 Pulsa **Nuevo análisis → Un archivo disfrazado**.
 
 “Aunque el nombre dice PDF, el contenido es HTML. Este contraste genera una señal específica.”
+
+## 4b. Correo de suplantación · 30 segundos
+
+Pulsa **Nuevo análisis → Correo de suplantación**.
+
+“El nombre del remitente aparenta ser del banco, pero la dirección real es otra; las respuestas irían a un tercer dominio y el servidor que lo recibió registró que no pasó SPF ni DMARC. El adjunto PDF se analizó con el mismo motor y no tiene señales.”
 
 ## 5. Evidencias y límites · 1 minuto
 
