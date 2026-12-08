@@ -32,7 +32,7 @@ Pulsa **Nuevo análisis → Un archivo disfrazado**.
 
 Abre **Detalles técnicos**, exporta JSON y muestra **Cómo funciona**.
 
-“Ya tenemos un prototipo funcional y pruebas automáticas con muestras inofensivas. Falta evaluar su eficacia con un conjunto representativo y comprobar si sus reportes ayudan a usuarios sin conocimientos técnicos. No es un antivirus ni una sandbox de malware.”
+“Faro 1.0 está terminado y funciona en el navegador. Lo evaluamos con 145 muestras etiquetadas e inofensivas: detecta todos los casos directos, pero no los evasivos, y los legítimos con macros o formularios pueden activar reglas. Aún no lo probamos con usuarios ni con phishing real. No es un antivirus ni una sandbox de malware.”
 
 ## Preguntas que puede hacer el profesor
 
@@ -40,9 +40,9 @@ Abre **Detalles técnicos**, exporta JSON y muestra **Cómo funciona**.
 | --- | --- |
 | ¿Es inteligencia artificial? | No. Son reglas estáticas explicables. |
 | ¿Detecta todo el phishing? | No. Tiene alcance y limitaciones explícitas. |
-| ¿Cómo se calcula el puntaje? | Se suman pesos distintos, con un máximo de 100. Aún falta calibrarlos. |
+| ¿Cómo se calcula el puntaje? | Se suman pesos distintos, con un máximo de 100. Son heurísticos y no se calibraron con phishing real. |
 | ¿Se suben los archivos a internet? | En el uso local predeterminado se reciben en el proceso del mismo equipo, sin servicios externos. |
 | ¿Qué pasa con un archivo cifrado? | Se indica que el análisis es parcial; no se presenta como seguro. |
-| ¿Ya demostraron la hipótesis? | No todavía: hace falta un estudio comparativo con usuarios. |
+| ¿Ya demostraron la hipótesis? | Parcialmente: se midió la detección con un corpus etiquetado; falta el estudio comparativo con usuarios. |
 | ¿Qué aporta a sustentabilidad? | Acceso gratuito, educación y privacidad. El impacto ambiental aún no está medido. |
 | ¿Por qué GitHub? | Control de versiones, colaboración, revisión y distribución del código abierto. |

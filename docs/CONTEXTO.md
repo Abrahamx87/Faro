@@ -10,7 +10,7 @@ Documento para cualquier persona o asistente de IA que continúe el trabajo en F
 
 Analizador **estático y local** de señales de phishing en archivos (PDF, HTML, texto plano y Office Open XML). Genera un reporte explicable en español: puntaje heurístico, señales con evidencia, enlaces desactivados, huella SHA-256 y exportación a JSON o PDF (impresión del navegador).
 
-- **Contexto académico:** prototipo del Instituto Tecnológico de Morelia, Campus II, Ingeniería en Ciberseguridad, materia Desarrollo Sustentable. Se entrega al profesor; el equipo está en el [README](../README.md#equipo-y-contexto-académico).
+- **Contexto académico:** proyecto del Instituto Tecnológico de Morelia, Campus II, Ingeniería en Ciberseguridad, materia Desarrollo Sustentable. Se entrega al profesor; el equipo está en el [README](../README.md#equipo-y-contexto-académico).
 - **Lo que promete y lo que no:** detecta indicadores; **no certifica que un archivo sea seguro**. El puntaje no es una probabilidad y los pesos no están calibrados con phishing real. Esta honestidad es parte de la calificación: no la debilites.
 - **Dos ediciones con un solo motor:**
   - *Local:* `python -m faro serve` (servidor en `127.0.0.1`) y CLI `python -m faro analyze archivo`.
@@ -94,19 +94,19 @@ Flujo de un análisis: la interfaz envía los bytes (API local o Web Worker) →
 
 ## 7. Estado actual
 
-Al **2026-11-04**:
+Al **2026-12-07** (versión **1.0.0**):
 
 - **En producción:** edición web en GitHub Pages con portada visual, 20 reglas visibles, historial opcional y reporte imprimible. `main` coincide con lo desplegado.
-- **Calidad:** 33 pruebas automatizadas; CI verde en Linux y Windows con Python 3.10 y 3.12.
+- **Calidad:** 37 pruebas automatizadas más la evaluación reproducible (`scripts/evaluate.py`); CI en Linux y Windows con Python 3.10 y 3.12.
 - **Verificado a mano:** las tres demostraciones (0, 60 y 30 puntos), carga de un `.csv` inocuo (0 puntos), `factura.pdf.exe` binario (+40, medio) y una norma ISO 27002 en PDF de 164 páginas (completo, riesgo bajo, ≈4.6 s).
-- **Sin verificar:** pruebas de usabilidad con personas; la edición web en navegadores móviles distintos de Chrome (p. ej. Safari); impresión en móvil; eficacia contra phishing real. No se ha medido precisión ni falsos positivos (ver [VALIDATION.md](VALIDATION.md)).
+- **Sin verificar:** pruebas de usabilidad con personas; la edición web en navegadores móviles distintos de Chrome (p. ej. Safari); impresión en móvil; eficacia contra phishing real. La precisión y los falsos positivos se midieron solo con un corpus sintético y archivos legítimos reales, no con phishing real (ver [VALIDATION.md](VALIDATION.md)).
 
 ## 8. Próximos pasos sugeridos
 
 No son compromisos; priorízalos con Abraham.
 
 1. **Hasta terminar la presentación al profesor:** propuesta de congelamiento (confirmar con Abraham): solo correcciones de errores y documentación, sin refactors ni dependencias nuevas.
-2. Calibrar pesos con un conjunto etiquetado y separar datos de ajuste y de evaluación (plan en [VALIDATION.md](VALIDATION.md)).
+2. Calibrar pesos con phishing real etiquetado, separando datos de ajuste y de evaluación (plan en [VALIDATION.md](VALIDATION.md)).
 3. Pruebas de usabilidad con consentimiento, comparando decisiones con y sin Faro.
 4. Cobertura adicional de Office (campos y fórmulas), análisis de adjuntos internos con presupuesto acumulado y OCR opcional.
 5. Revisión de accesibilidad (contraste, lector de pantalla) y verificación en más navegadores móviles.
@@ -136,3 +136,4 @@ Agrega una fila **al final** por sesión de trabajo.
 | 2026-11-04 | Claude | Este documento de contexto y su enlace desde `AGENTS.md` | #4 | Confirmar con Abraham el congelamiento previo a la entrega |
 | 2026-11-05 | Claude | Pulido de movimiento: `:active` en botones, hover solo con mouse, tarjetas de pasos sin elevarse, entrada suave de toast y resultados, scroll del reinicio respeta movimiento reducido, spinner y barra con movimiento reducido, `pulse-dot` sin animar `box-shadow` | #5 | Revisar a mano en celular real tras el despliegue |
 | 2026-11-08 | Claude | Pulido v2: `text-wrap` equilibrado en títulos, transiciones específicas y `:active` en demostraciones y pestañas, cifras tabulares, botón para pausar la animación del héroe (WCAG 2.2.2) | (este PR) | Revisar la vista previa antes de fusionar; sin cambios en el motor ni en las reglas |
+| 2026-12-07 | Claude | Versión 1.0.0: se quitan las marcas de prototipo (interfaz, README, SECURITY, CI, docs); evaluación reproducible con corpus etiquetado y archivos reales (`scripts/evaluate.py`, `docs/evaluacion-resultados.json`); corrección de falsos positivos con fragmentos HTML y texto con extensión .html; CHANGELOG | (este PR) | Pendiente: estudio de usabilidad con personas y evaluación con phishing real |

@@ -19,7 +19,7 @@ MAX_MEMBERS = 500
 MAX_URLS = 200
 MAX_PAGES = 500
 PDF_TEXT_SECONDS = 7  # presupuesto de tiempo para leer texto; deja margen al límite de 15 s del proceso
-VERSION = "0.1.0"
+VERSION = "1.0.0"
 URL_RE = re.compile(r"https?://[^\s<>\"'\x00-\x20]+", re.I)
 TEXT_EXTENSIONS = {"", ".txt", ".text", ".md", ".csv", ".tsv", ".json", ".log", ".xml", ".ini", ".yaml", ".yml", ".eml"}
 EXTENSIONS = {"pdf": {".pdf"}, "html": {".html", ".htm", ".xhtml"}, "text": TEXT_EXTENSIONS,
@@ -207,7 +207,7 @@ def _pdf(data, f):
             obj = obj.get_object()
         counter[0] += 1
         if counter[0] > 12000:
-            raise LimitReached("Demasiados objetos PDF para el prototipo.")
+            raise LimitReached("Demasiados objetos PDF para el límite de análisis.")
         if isinstance(obj, DictionaryObject):
             action = str(obj.get("/S", ""))
             if action == "/JavaScript" or "/JS" in obj:
@@ -221,7 +221,7 @@ def _pdf(data, f):
                       "Se detectó una acción al abrir o interactuar. Puede ser navegación legítima.", "/OpenAction o /AA")
             if "/EmbeddedFiles" in obj or str(obj.get("/Type", "")) == "/EmbeddedFile":
                 f.add("pdf.embedded", "Archivo adjunto dentro del PDF", "medium", 15,
-                      "El PDF contiene archivos internos. El prototipo no analiza su contenido.", "/EmbeddedFiles o /EmbeddedFile")
+                      "El PDF contiene archivos internos. Faro no analiza su contenido.", "/EmbeddedFiles o /EmbeddedFile")
                 f.warn("No se inspeccionaron los archivos embebidos dentro del PDF.")
             if "/URI" in obj:
                 f.link(str(obj["/URI"]), "Acción URI del PDF")
@@ -240,7 +240,7 @@ def _pdf(data, f):
     for page in reader.pages[:MAX_PAGES]:
         content = page.get_contents()
         if content and len(content.get_data()) > MAX_EXPANDED:
-            raise LimitReached("Contenido PDF expandido superior al límite del prototipo.")
+            raise LimitReached("Contenido PDF expandido superior al límite de análisis.")
         text = page.extract_text() or ""
         budget += len(text)
         if budget > MAX_EXPANDED:
@@ -332,9 +332,16 @@ def analyze(data: bytes, filename: str):
             if not text:
                 kind = "text"
             elif "\x00" not in text and sum(c.isprintable() or c in "\r\n\t" for c in text) / len(text) > .90:
-                kind = "html" if re.search(r"<(?:!doctype\s+html|html\b|head\b|body\b|form\b)", text[:65536], re.I) else "text"
+                head = text[:65536]
+                is_html = re.search(r"<(?:!doctype\s+html|html\b|head\b|body\b|form\b)", head, re.I)
+                if not is_html and PurePath(filename).suffix.lower() in (".html", ".htm"):
+                    # Fragmentos y plantillas HTML sin etiqueta <html>: con extensión HTML y al menos dos etiquetas de contenido.
+                    is_html = len(re.findall(r"<(?:div|p|h[1-6]|a|span|ul|ol|li|table|section|article|nav|script|img|style|link|meta|br|input|iframe)\b", head, re.I)) >= 2
+                kind = "html" if is_html else "text"
         suffix = PurePath(filename).suffix.lower()
-        if kind in EXTENSIONS and suffix not in EXTENSIONS[kind]:
+        # Un texto plano con extensión .html/.htm (plantillas, fragmentos) no oculta nada ni puede ejecutar scripts: no es una discrepancia.
+        plain_named_html = kind == "text" and suffix in (".html", ".htm")
+        if kind in EXTENSIONS and suffix not in EXTENSIONS[kind] and not plain_named_html:
             f.add("file.extension_mismatch", "La extensión no coincide con el contenido", "high", 30,
                   "El nombre sugiere un formato diferente al identificado. Puede ser un error o un intento de disfrazar el archivo.", f"Extensión: {suffix or '(sin extensión)'} · contenido: {LABELS[kind]}")
         if kind == "pdf":
@@ -351,7 +358,7 @@ def analyze(data: bytes, filename: str):
             f.warn("Formato fuera del alcance: no se evaluó su contenido. Se admiten PDF, HTML, TXT y Office Open XML; no ZIP genérico, Office antiguo, imágenes, ejecutables ni accesos directos.")
     except UnicodeDecodeError:
         status = "unsupported"
-        f.warn("Formato binario o codificación fuera del alcance del prototipo.")
+        f.warn("Formato binario o codificación fuera del alcance de Faro.")
     except Exception as exc:
         status = "partial"
         f.warn(str(exc)[:250] if isinstance(exc, LimitReached) else "No se pudo completar la lectura de la estructura. El archivo podría estar dañado o usar características no compatibles.")

@@ -6,11 +6,11 @@
 
 **Claridad antes de abrir.**
 
-Analizador local de señales de phishing en archivos. Un prototipo funcional con reportes explicables, interfaz en español y código abierto.
+Analizador local de señales de phishing en archivos. Versión 1.0 con reportes explicables, interfaz en español y código abierto.
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-347a91?style=flat-square)
 ![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-0e766e?style=flat-square)
-![Estado: prototipo](https://img.shields.io/badge/Estado-Prototipo_acad%C3%A9mico-d5a24c?style=flat-square)
+![Versión 1.0.0](https://img.shields.io/badge/Versi%C3%B3n-1.0.0-0e766e?style=flat-square)
 
 </div>
 
@@ -35,7 +35,7 @@ Para desarrollar esa edición, instala las dependencias Python de `requirements.
 - Interfaz adaptable, navegación con teclado y compatibilidad con movimiento reducido.
 - Análisis en un proceso separado con tiempo y concurrencia limitados.
 
-**Faro detecta indicadores; no certifica que un archivo sea seguro.** La puntuación no es una probabilidad. Un resultado parcial o no compatible aparece de forma explícita. Los pesos todavía no están calibrados con un conjunto representativo de phishing real.
+**Faro detecta indicadores; no certifica que un archivo sea seguro.** La puntuación no es una probabilidad. Un resultado parcial o no compatible aparece de forma explícita. Los pesos son heurísticos y no se han calibrado con phishing real; la [evaluación con muestras etiquetadas](docs/VALIDATION.md) documenta qué detecta y qué no.
 
 ## Inicio rápido
 
@@ -111,7 +111,16 @@ El historial está desactivado por defecto. Si lo activas, conserva nombre, tama
 python -m unittest discover -s tests -v
 ```
 
-Las pruebas usan archivos sintéticos e inofensivos. Comprueban parsers, detección, duplicación de reglas, estados incompletos, contenedores acotados, cifrado, carga HTTP, cabeceras y restricciones de origen. **No equivalen a una medición de eficacia frente a campañas reales.** Consulta [VALIDATION.md](docs/VALIDATION.md).
+Las pruebas usan archivos sintéticos e inofensivos. Comprueban parsers, detección, duplicación de reglas, estados incompletos, contenedores acotados, cifrado, carga HTTP, cabeceras y restricciones de origen. **No equivalen a una medición de eficacia frente a campañas reales.**
+
+## Evaluación
+
+```bash
+python scripts/evaluate.py                       # corpus sintético etiquetado (145 muestras)
+python scripts/evaluate.py --real-dir RUTA       # añade archivos legítimos reales para medir falsos positivos
+```
+
+Con un umbral fijado de antemano (20 puntos), las 90 muestras directas del corpus se clasifican sin error; las muestras evasivas y los legítimos que activan reglas muestran los límites del enfoque (sensibilidad 0.786 y 26.7 % de falsos positivos en el corpus completo). Detalles y salvedades en [VALIDATION.md](docs/VALIDATION.md).
 
 ## Estructura
 

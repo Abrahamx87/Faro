@@ -1,0 +1,1461 @@
+{
+ "umbral": 20,
+ "sintetico": {
+  "muestras": 145,
+  "VP": 55,
+  "FN": 15,
+  "FP": 20,
+  "VN": 55,
+  "precision": 0.733,
+  "sensibilidad": 0.786,
+  "tasa_falsos_positivos": 0.267,
+  "exactitud": 0.759
+ },
+ "casos_directos": {
+  "muestras": 90,
+  "VP": 45,
+  "FN": 0,
+  "FP": 0,
+  "VN": 45,
+  "precision": 1.0,
+  "sensibilidad": 1.0,
+  "tasa_falsos_positivos": 0.0,
+  "exactitud": 1.0
+ },
+ "real_legitimo": {
+  "archivos": 300,
+  "marcados": 2
+ },
+ "muestras": [
+  {
+   "name": "cred_externa_0.html",
+   "label": 1,
+   "category": "html credenciales a destino externo",
+   "score": 60,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "enlace_engañoso_0.html",
+   "label": 1,
+   "category": "html enlace engañoso + contraseña",
+   "score": 45,
+   "flag": true,
+   "signals": [
+    "html.link_mismatch",
+    "html.password"
+   ]
+  },
+  {
+   "name": "disfrazado_0.pdf",
+   "label": 1,
+   "category": "extensión disfrazada",
+   "score": 85,
+   "flag": true,
+   "signals": [
+    "file.extension_mismatch",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "factura_0.pdf.exe",
+   "label": 1,
+   "category": "doble extensión",
+   "score": 40,
+   "flag": true,
+   "signals": [
+    "file.double_extension"
+   ]
+  },
+  {
+   "name": "launch_0.pdf",
+   "label": 1,
+   "category": "pdf launch",
+   "score": 50,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch"
+   ]
+  },
+  {
+   "name": "launch_js_0.pdf",
+   "label": 1,
+   "category": "pdf launch + js",
+   "score": 70,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "remota_0.docx",
+   "label": 1,
+   "category": "office plantilla remota",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "macro_0.docm",
+   "label": 1,
+   "category": "office macros",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "userinfo_0.html",
+   "label": 1,
+   "category": "url con usuario@host + contraseña",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.userinfo",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "ip_0.html",
+   "label": 1,
+   "category": "html destino IP",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.http",
+    "url.ip",
+    "url.port",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "evasivo_relativo_0.html",
+   "label": 1,
+   "category": "evasivo: acción relativa sin señales extra",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "html.password"
+   ]
+  },
+  {
+   "name": "evasivo_js_0.html",
+   "label": 1,
+   "category": "evasivo: envío con JavaScript",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_texto_0.txt",
+   "label": 1,
+   "category": "evasivo: texto con dominio parecido",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_pdf_enlace_0.pdf",
+   "label": 1,
+   "category": "evasivo: pdf sin indicadores técnicos",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "boletin_0.html",
+   "label": 0,
+   "category": "legítimo: boletín",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "articulo_0.html",
+   "label": 0,
+   "category": "legítimo: artículo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "contacto_0.html",
+   "label": 0,
+   "category": "legítimo: formulario sin contraseña",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "informe_0.pdf",
+   "label": 0,
+   "category": "legítimo: pdf simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "vista_0.pdf",
+   "label": 0,
+   "category": "legítimo: pdf con vista inicial",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "pdf.auto_action"
+   ]
+  },
+  {
+   "name": "notas_0.docx",
+   "label": 0,
+   "category": "legítimo: docx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "presupuesto_0.xlsx",
+   "label": 0,
+   "category": "legítimo: xlsx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "acta_0.txt",
+   "label": 0,
+   "category": "legítimo: texto",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "manual_0.txt",
+   "label": 0,
+   "category": "legítimo: texto con puerto",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "url.port"
+   ]
+  },
+  {
+   "name": "login_legitimo_0.html",
+   "label": 0,
+   "category": "legítimo con regla: login guardado",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "formulario_js_0.pdf",
+   "label": 0,
+   "category": "legítimo con regla: pdf con JavaScript",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "corporativo_macros_0.xlsm",
+   "label": 0,
+   "category": "legítimo con regla: macros corporativas",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "plantilla_corp_0.docx",
+   "label": 0,
+   "category": "legítimo con regla: plantilla corporativa",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "aviso_banco_0.txt",
+   "label": 0,
+   "category": "legítimo con regla: aviso de seguridad",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "analitica_0.html",
+   "label": 0,
+   "category": "legítimo con regla: iframe de analítica",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "html.hidden_frame"
+   ]
+  },
+  {
+   "name": "cred_externa_1.html",
+   "label": 1,
+   "category": "html credenciales a destino externo",
+   "score": 60,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "enlace_engañoso_1.html",
+   "label": 1,
+   "category": "html enlace engañoso + contraseña",
+   "score": 45,
+   "flag": true,
+   "signals": [
+    "html.link_mismatch",
+    "html.password"
+   ]
+  },
+  {
+   "name": "disfrazado_1.pdf",
+   "label": 1,
+   "category": "extensión disfrazada",
+   "score": 85,
+   "flag": true,
+   "signals": [
+    "file.extension_mismatch",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "factura_1.pdf.exe",
+   "label": 1,
+   "category": "doble extensión",
+   "score": 40,
+   "flag": true,
+   "signals": [
+    "file.double_extension"
+   ]
+  },
+  {
+   "name": "launch_1.pdf",
+   "label": 1,
+   "category": "pdf launch",
+   "score": 50,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch"
+   ]
+  },
+  {
+   "name": "launch_js_1.pdf",
+   "label": 1,
+   "category": "pdf launch + js",
+   "score": 70,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "remota_1.docx",
+   "label": 1,
+   "category": "office plantilla remota",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "macro_1.docm",
+   "label": 1,
+   "category": "office macros",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "userinfo_1.html",
+   "label": 1,
+   "category": "url con usuario@host + contraseña",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.userinfo",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "ip_1.html",
+   "label": 1,
+   "category": "html destino IP",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.http",
+    "url.ip",
+    "url.port",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "evasivo_relativo_1.html",
+   "label": 1,
+   "category": "evasivo: acción relativa sin señales extra",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "html.password"
+   ]
+  },
+  {
+   "name": "evasivo_js_1.html",
+   "label": 1,
+   "category": "evasivo: envío con JavaScript",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_texto_1.txt",
+   "label": 1,
+   "category": "evasivo: texto con dominio parecido",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_pdf_enlace_1.pdf",
+   "label": 1,
+   "category": "evasivo: pdf sin indicadores técnicos",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "boletin_1.html",
+   "label": 0,
+   "category": "legítimo: boletín",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "articulo_1.html",
+   "label": 0,
+   "category": "legítimo: artículo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "contacto_1.html",
+   "label": 0,
+   "category": "legítimo: formulario sin contraseña",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "informe_1.pdf",
+   "label": 0,
+   "category": "legítimo: pdf simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "vista_1.pdf",
+   "label": 0,
+   "category": "legítimo: pdf con vista inicial",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "pdf.auto_action"
+   ]
+  },
+  {
+   "name": "notas_1.docx",
+   "label": 0,
+   "category": "legítimo: docx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "presupuesto_1.xlsx",
+   "label": 0,
+   "category": "legítimo: xlsx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "acta_1.txt",
+   "label": 0,
+   "category": "legítimo: texto",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "manual_1.txt",
+   "label": 0,
+   "category": "legítimo: texto con puerto",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "url.port"
+   ]
+  },
+  {
+   "name": "login_legitimo_1.html",
+   "label": 0,
+   "category": "legítimo con regla: login guardado",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "formulario_js_1.pdf",
+   "label": 0,
+   "category": "legítimo con regla: pdf con JavaScript",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "corporativo_macros_1.xlsm",
+   "label": 0,
+   "category": "legítimo con regla: macros corporativas",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "plantilla_corp_1.docx",
+   "label": 0,
+   "category": "legítimo con regla: plantilla corporativa",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "aviso_banco_1.txt",
+   "label": 0,
+   "category": "legítimo con regla: aviso de seguridad",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "analitica_1.html",
+   "label": 0,
+   "category": "legítimo con regla: iframe de analítica",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "html.hidden_frame"
+   ]
+  },
+  {
+   "name": "cred_externa_2.html",
+   "label": 1,
+   "category": "html credenciales a destino externo",
+   "score": 60,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "enlace_engañoso_2.html",
+   "label": 1,
+   "category": "html enlace engañoso + contraseña",
+   "score": 45,
+   "flag": true,
+   "signals": [
+    "html.link_mismatch",
+    "html.password"
+   ]
+  },
+  {
+   "name": "disfrazado_2.pdf",
+   "label": 1,
+   "category": "extensión disfrazada",
+   "score": 85,
+   "flag": true,
+   "signals": [
+    "file.extension_mismatch",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "factura_2.pdf.exe",
+   "label": 1,
+   "category": "doble extensión",
+   "score": 40,
+   "flag": true,
+   "signals": [
+    "file.double_extension"
+   ]
+  },
+  {
+   "name": "launch_2.pdf",
+   "label": 1,
+   "category": "pdf launch",
+   "score": 50,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch"
+   ]
+  },
+  {
+   "name": "launch_js_2.pdf",
+   "label": 1,
+   "category": "pdf launch + js",
+   "score": 70,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "remota_2.docx",
+   "label": 1,
+   "category": "office plantilla remota",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "macro_2.docm",
+   "label": 1,
+   "category": "office macros",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "userinfo_2.html",
+   "label": 1,
+   "category": "url con usuario@host + contraseña",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.userinfo",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "ip_2.html",
+   "label": 1,
+   "category": "html destino IP",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.http",
+    "url.ip",
+    "url.port",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "evasivo_relativo_2.html",
+   "label": 1,
+   "category": "evasivo: acción relativa sin señales extra",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "html.password"
+   ]
+  },
+  {
+   "name": "evasivo_js_2.html",
+   "label": 1,
+   "category": "evasivo: envío con JavaScript",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_texto_2.txt",
+   "label": 1,
+   "category": "evasivo: texto con dominio parecido",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_pdf_enlace_2.pdf",
+   "label": 1,
+   "category": "evasivo: pdf sin indicadores técnicos",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "boletin_2.html",
+   "label": 0,
+   "category": "legítimo: boletín",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "articulo_2.html",
+   "label": 0,
+   "category": "legítimo: artículo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "contacto_2.html",
+   "label": 0,
+   "category": "legítimo: formulario sin contraseña",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "informe_2.pdf",
+   "label": 0,
+   "category": "legítimo: pdf simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "vista_2.pdf",
+   "label": 0,
+   "category": "legítimo: pdf con vista inicial",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "pdf.auto_action"
+   ]
+  },
+  {
+   "name": "notas_2.docx",
+   "label": 0,
+   "category": "legítimo: docx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "presupuesto_2.xlsx",
+   "label": 0,
+   "category": "legítimo: xlsx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "acta_2.txt",
+   "label": 0,
+   "category": "legítimo: texto",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "manual_2.txt",
+   "label": 0,
+   "category": "legítimo: texto con puerto",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "url.port"
+   ]
+  },
+  {
+   "name": "login_legitimo_2.html",
+   "label": 0,
+   "category": "legítimo con regla: login guardado",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "formulario_js_2.pdf",
+   "label": 0,
+   "category": "legítimo con regla: pdf con JavaScript",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "corporativo_macros_2.xlsm",
+   "label": 0,
+   "category": "legítimo con regla: macros corporativas",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "plantilla_corp_2.docx",
+   "label": 0,
+   "category": "legítimo con regla: plantilla corporativa",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "aviso_banco_2.txt",
+   "label": 0,
+   "category": "legítimo con regla: aviso de seguridad",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "analitica_2.html",
+   "label": 0,
+   "category": "legítimo con regla: iframe de analítica",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "html.hidden_frame"
+   ]
+  },
+  {
+   "name": "cred_externa_3.html",
+   "label": 1,
+   "category": "html credenciales a destino externo",
+   "score": 60,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "enlace_engañoso_3.html",
+   "label": 1,
+   "category": "html enlace engañoso + contraseña",
+   "score": 45,
+   "flag": true,
+   "signals": [
+    "html.link_mismatch",
+    "html.password"
+   ]
+  },
+  {
+   "name": "disfrazado_3.pdf",
+   "label": 1,
+   "category": "extensión disfrazada",
+   "score": 85,
+   "flag": true,
+   "signals": [
+    "file.extension_mismatch",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "factura_3.pdf.exe",
+   "label": 1,
+   "category": "doble extensión",
+   "score": 40,
+   "flag": true,
+   "signals": [
+    "file.double_extension"
+   ]
+  },
+  {
+   "name": "launch_3.pdf",
+   "label": 1,
+   "category": "pdf launch",
+   "score": 50,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch"
+   ]
+  },
+  {
+   "name": "launch_js_3.pdf",
+   "label": 1,
+   "category": "pdf launch + js",
+   "score": 70,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "remota_3.docx",
+   "label": 1,
+   "category": "office plantilla remota",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "macro_3.docm",
+   "label": 1,
+   "category": "office macros",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "userinfo_3.html",
+   "label": 1,
+   "category": "url con usuario@host + contraseña",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.userinfo",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "ip_3.html",
+   "label": 1,
+   "category": "html destino IP",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.http",
+    "url.ip",
+    "url.port",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "evasivo_relativo_3.html",
+   "label": 1,
+   "category": "evasivo: acción relativa sin señales extra",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "html.password"
+   ]
+  },
+  {
+   "name": "evasivo_js_3.html",
+   "label": 1,
+   "category": "evasivo: envío con JavaScript",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_texto_3.txt",
+   "label": 1,
+   "category": "evasivo: texto con dominio parecido",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_pdf_enlace_3.pdf",
+   "label": 1,
+   "category": "evasivo: pdf sin indicadores técnicos",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "boletin_3.html",
+   "label": 0,
+   "category": "legítimo: boletín",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "articulo_3.html",
+   "label": 0,
+   "category": "legítimo: artículo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "contacto_3.html",
+   "label": 0,
+   "category": "legítimo: formulario sin contraseña",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "informe_3.pdf",
+   "label": 0,
+   "category": "legítimo: pdf simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "vista_3.pdf",
+   "label": 0,
+   "category": "legítimo: pdf con vista inicial",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "pdf.auto_action"
+   ]
+  },
+  {
+   "name": "notas_3.docx",
+   "label": 0,
+   "category": "legítimo: docx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "presupuesto_3.xlsx",
+   "label": 0,
+   "category": "legítimo: xlsx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "acta_3.txt",
+   "label": 0,
+   "category": "legítimo: texto",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "manual_3.txt",
+   "label": 0,
+   "category": "legítimo: texto con puerto",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "url.port"
+   ]
+  },
+  {
+   "name": "login_legitimo_3.html",
+   "label": 0,
+   "category": "legítimo con regla: login guardado",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "formulario_js_3.pdf",
+   "label": 0,
+   "category": "legítimo con regla: pdf con JavaScript",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "corporativo_macros_3.xlsm",
+   "label": 0,
+   "category": "legítimo con regla: macros corporativas",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "plantilla_corp_3.docx",
+   "label": 0,
+   "category": "legítimo con regla: plantilla corporativa",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "aviso_banco_3.txt",
+   "label": 0,
+   "category": "legítimo con regla: aviso de seguridad",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "analitica_3.html",
+   "label": 0,
+   "category": "legítimo con regla: iframe de analítica",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "html.hidden_frame"
+   ]
+  },
+  {
+   "name": "cred_externa_4.html",
+   "label": 1,
+   "category": "html credenciales a destino externo",
+   "score": 60,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination",
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "enlace_engañoso_4.html",
+   "label": 1,
+   "category": "html enlace engañoso + contraseña",
+   "score": 45,
+   "flag": true,
+   "signals": [
+    "html.link_mismatch",
+    "html.password"
+   ]
+  },
+  {
+   "name": "disfrazado_4.pdf",
+   "label": 1,
+   "category": "extensión disfrazada",
+   "score": 85,
+   "flag": true,
+   "signals": [
+    "file.extension_mismatch",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "factura_4.pdf.exe",
+   "label": 1,
+   "category": "doble extensión",
+   "score": 40,
+   "flag": true,
+   "signals": [
+    "file.double_extension"
+   ]
+  },
+  {
+   "name": "launch_4.pdf",
+   "label": 1,
+   "category": "pdf launch",
+   "score": 50,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch"
+   ]
+  },
+  {
+   "name": "launch_js_4.pdf",
+   "label": 1,
+   "category": "pdf launch + js",
+   "score": 70,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.launch",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "remota_4.docx",
+   "label": 1,
+   "category": "office plantilla remota",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "macro_4.docm",
+   "label": 1,
+   "category": "office macros",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "userinfo_4.html",
+   "label": 1,
+   "category": "url con usuario@host + contraseña",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.userinfo",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "ip_4.html",
+   "label": 1,
+   "category": "html destino IP",
+   "score": 80,
+   "flag": true,
+   "signals": [
+    "url.http",
+    "url.ip",
+    "url.port",
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "evasivo_relativo_4.html",
+   "label": 1,
+   "category": "evasivo: acción relativa sin señales extra",
+   "score": 20,
+   "flag": true,
+   "signals": [
+    "html.password"
+   ]
+  },
+  {
+   "name": "evasivo_js_4.html",
+   "label": 1,
+   "category": "evasivo: envío con JavaScript",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_texto_4.txt",
+   "label": 1,
+   "category": "evasivo: texto con dominio parecido",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "evasivo_pdf_enlace_4.pdf",
+   "label": 1,
+   "category": "evasivo: pdf sin indicadores técnicos",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "boletin_4.html",
+   "label": 0,
+   "category": "legítimo: boletín",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "articulo_4.html",
+   "label": 0,
+   "category": "legítimo: artículo",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "contacto_4.html",
+   "label": 0,
+   "category": "legítimo: formulario sin contraseña",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "informe_4.pdf",
+   "label": 0,
+   "category": "legítimo: pdf simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "vista_4.pdf",
+   "label": 0,
+   "category": "legítimo: pdf con vista inicial",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "pdf.auto_action"
+   ]
+  },
+  {
+   "name": "notas_4.docx",
+   "label": 0,
+   "category": "legítimo: docx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "presupuesto_4.xlsx",
+   "label": 0,
+   "category": "legítimo: xlsx simple",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "acta_4.txt",
+   "label": 0,
+   "category": "legítimo: texto",
+   "score": 0,
+   "flag": false,
+   "signals": []
+  },
+  {
+   "name": "manual_4.txt",
+   "label": 0,
+   "category": "legítimo: texto con puerto",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "url.port"
+   ]
+  },
+  {
+   "name": "login_legitimo_4.html",
+   "label": 0,
+   "category": "legítimo con regla: login guardado",
+   "score": 55,
+   "flag": true,
+   "signals": [
+    "html.password",
+    "html.credential_destination"
+   ]
+  },
+  {
+   "name": "formulario_js_4.pdf",
+   "label": 0,
+   "category": "legítimo con regla: pdf con JavaScript",
+   "score": 25,
+   "flag": true,
+   "signals": [
+    "pdf.auto_action",
+    "pdf.javascript"
+   ]
+  },
+  {
+   "name": "corporativo_macros_4.xlsm",
+   "label": 0,
+   "category": "legítimo con regla: macros corporativas",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.macros"
+   ]
+  },
+  {
+   "name": "plantilla_corp_4.docx",
+   "label": 0,
+   "category": "legítimo con regla: plantilla corporativa",
+   "score": 30,
+   "flag": true,
+   "signals": [
+    "office.remote_template"
+   ]
+  },
+  {
+   "name": "aviso_banco_4.txt",
+   "label": 0,
+   "category": "legítimo con regla: aviso de seguridad",
+   "score": 5,
+   "flag": false,
+   "signals": [
+    "text.urgency"
+   ]
+  },
+  {
+   "name": "analitica_4.html",
+   "label": 0,
+   "category": "legítimo con regla: iframe de analítica",
+   "score": 15,
+   "flag": false,
+   "signals": [
+    "html.hidden_frame"
+   ]
+  }
+ ]
+}

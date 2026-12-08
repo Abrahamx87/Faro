@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/api/health":
             import importlib.util
-            return self.reply(200, {"ok": True, "version": "0.1.0", "mode": "local", "max_bytes": MAX_BYTES,
+            return self.reply(200, {"ok": True, "version": "1.0.0", "mode": "local", "max_bytes": MAX_BYTES,
                                     "pdf_parser_available": importlib.util.find_spec("pypdf") is not None})
         assets = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                   "/styles.css": ("styles.css", "text/css; charset=utf-8"), "/icon.svg": ("icon.svg", "image/svg+xml")}
